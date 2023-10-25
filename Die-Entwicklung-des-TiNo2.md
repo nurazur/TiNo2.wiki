@@ -37,50 +37,50 @@ im TiNo2 sind diese Werte sogar noch etwas hoeher, wohl weil der Sketch viele ve
     
     
     
-#Arduino IDE support
+# Arduino IDE support
 Atmega4808, Atmega3208 und Atmega1608 werden mit dem MegaCoreX unterstuetzt. Daneben gibt es noch einen Core fuer einen "Arduino Nano Every", welcher im Prinzip auch funktionieren koennte. 
 Im Prinzip funktionieren einfache Sketches des Atmega328P unveraendert auch auf dem Atmega3208. Da die Peripherie der Atmega 0-Serie komplett neu ist, 
 wird es bei Timern/PWM, Ruhemodi, Interrupts oder ADC komplizierter, und man muss sich mit dem Datenblatt beschaeftigen, soweit man die Moeglichkeiten des Chips verstehen will. Hier moechte ich ausdruecklich Stefan Wagner fuer die Beispiel Sketches danken. Er hat mit dem "Wagiminator" das erste Makerboard zur Verfuegung gestellt, und einige grundlegende Code Schnipsel mit dazu die sehr wertvoll fuer mich sind.
 
-#Schlafmodi
+# Schlafmodi
 Schlafmodus ist durch den MegaCoreX verfuegbar. Der Timer wird mit dem Internen 32 KHz Oszillator betrieben oder per externem 32.768kHz Quarz. 
 In beiden Modi messe ich einen Ruhestrom von etwas unter 2uA. 
 
-#Watch Dog Timer
+# Watch Dog Timer
 Mit dem PIT (Periodic Interrupt Timer) ist ein perfekter Mechanismus vorhanden um den TiNo regelmaessig aus dem Schlaf aufzuwecken und Messungen machen zu lassen. Danke an Stefan Wagner für den Code Schnipsel. 
 
-#ADC
+# ADC
 es gibt einen einzigen ADC mit 10 bit. Seine Eingänge und Referenzspannugen kann man auswaehlen. Nicht alle Pins sind Analogeingaenge. Als Referenzspannungen hat man intern 0.55V, 1.1V, 1.5V, 2.4V, 4.3V oder die Versorgungsspannung zur Auswahl. Als ADC Eingang stehen neben 15 moeglichen GPIO's auch die interne Referenzspannung und ein Temperatursensor zur Verfuegung. Damit kann man ohne externe Bauteile und ganz einfach die Batteriespannung ueberwachen, mit etwa 10mV Aufloesung, wie gehabt. Den Temperatursensor hab ich noch nicht getestet.
 
-#Fuses
+# Fuses
 Wie bisher programmiert die Arduino IDE die Fuses zusammen mit dem Bootloader. Die wichtigste Fuse ist dabei die Auswahl zwischen internem 16MHz oder 20 MHz Osczillator. Ist die Fuse auf 20MHz eingestellt, kann man Code kompilieren der auch mit 10 oder 5 MHz arbeitet, weil der Kompiler nur den Frequenzteiler vorgibt (hier 2 oder 4). Beim TiNo ist 16MHz per Fuse voreingestellt. Der Standard Sender Sketch wird fuer 4 MHz Takt kompiliert.
 
-#System Takt
+# System Takt
 Der Chip operiert mit einem internen 20MHz bzw. 16 MHz Oszillator. 
 Niedrigere Taktfrequenzen erreicht man indem man den Takt herunter teilt. Dies geschieht in der Arduino IDE per Auswahl im Menu. Hinweis an Designer: Die eigentliche F_CPU wird zur Laufzeit in der Function init() eingestellt, die sich in der Core Datei wiring.c findet. 
 Der Atmega4808 hat - anders als sein Vorgaenger - KEINEN Quarzoszillator verbaut. Man kann ihn mit einem externen Takt fuettern, dazu benoetigt man aber einen externen TCXO oder so. 
 Der TiNo2 arbeitet mit dem interen Oszillator, per Fuse auf 16 MHz eingestellt. Beim alten TiNo musste man die Fuses umprogrammieren fuer den Empfaenger Sketch. Das ist jetzt nicht mehr notwendig. Ich waehle fuer den Empfaenger 16MHz und fuer den Sender 1 MHz Takt.
 
 
-#Pin Change Interrupts
+# Pin Change Interrupts
 Anders als beim Atmega328P gibt es keine expliziten externen Interrupts. 
 Es gibt Interrupts fuer einen ganzen Port. Ein Port fasst immer 8 Pins zusammen. Es gibt Ports von A bis F. Wenn ein Port Interrupt ausgeloest wird, kann man in einem Interrupt-Flag-Register sehen welcher Pin den Interrupt ausgeloest hat. 
 Die Flanke bei der ein Interrupt ausloest kann man nur bei 2 Pins pro Port definieren, naemlich an Pins Px2 und Px6. Das sind die "voll asynchronen Pins". Bei den anderen muss man selbst herausfinden welche Flanke den Interrupt ausgeloest hat, und man muss den Interrupt auf BOTHEDGES stellen, was in der Arduino IDE der Einstellung CHANGE entspricht. Sonst funktioniert der Interrupt nicht. Siehe Datenblatt 16.3.3.1 und Fussnote 2 unter der Tabelle in Abschnitt 4.1. Das ist tricky!
 Die "voll asynchronen" Pins sind beim TiNo uebrigens nur Pins 10,14,18, und 22. Die anderen theoretisch vorhandenen voll asynchronen Pins haben andere Funktionen wie z.B. I2C oder SPI Bus.
 
-#I2C, SPI und Sensor Bibliotheken
+# I2C, SPI und Sensor Bibliotheken
     Die I2C Bibliotheken vom TiNo konnte ich 1:1 auf den TiNo2 uebertragen. Es gab keinerlei Probleme. 
     Anders als beim TiNo moechte ich aber nur noch Bibliotheken unveraendert uebernehmen. Deshalb wird es beim TiNo2 keine I2C Emulation ("SoftI2C" oder "SoftwareWire") geben. Alle verwendeten Bibliotheken stuetzen sich auf "Wire", dem im MegaCoreX integrierten TWI Interface.
 
-#Wahl eines neuen Feuchtigkeitssensors
+# Wahl eines neuen Feuchtigkeitssensors
     SHT21, HTU21D und SHT31 sind in die Jahre gekommen. Von Sensirion gibt es einen interessanten Ersatz, den SHTC3, welcher in etwa die selben Daten aufweist wie ein SHT21, aber speziell fuer batteriebetriebene Anwendungen als low-cost IC konzipiert ist. 
     Inzwischen gibt es auch die neue Reihe SHT40,SHT41,SHT43 und SHT45. SHT40 und SHT41 sind neben den guten Daten auch preislich interessant. Das DFN4 Gehaeuse ist aber wirklich klein!
     Auf dem TiNo2 sind Landeflaechen fuer SHTC3 oder SHT4x vorgesehen. 
 
-#Serial Port 
+# Serial Port 
     Der Atmega4808 hat einen fraktionalen Baudraten Generator. Damit sind bei niedriger Taktfrequenz wesentlich hoehere Baudraten moeglich als beim Atmega328P. Ich verwende einen Takt von 1 MHz und kommuniziere ohne Probleme mit 57600 Bd. Schneller gehts laut Datenblatt bei 1MHz nicht. Beim Atmega328P musste ich den Taktgenerator nachstimmen um mit 4800 Bd sicher kommunizieren zu koennen. Das ist ein grosser Fortschritt, allerdings stehen Tests ueber Temperatur noch aus.
 
-#Bootloader und Programmer
+# Bootloader und Programmer
     Die vom MegaCoreX bereitgestellten Optiboot Bootloader funktionieren soweit. Ich habe 3 verschiedene UPDI Programmer am TiNo2 ausprobiert, alle drei funktionieren gut.
     1. JTAG2UPDI: ein Arduino Pro Mini als Programmer. Der Sketch dazu stammt von einem "ElTangas". Im original Sketch verwendet er einen UNO mit 16MHz Takt. 
     Am pro Mini musste ich den Takt auf 8MHz reduzieren und auch die Uebertragungsrate auf 57600Bd reduzieren. Das ist etwas tricky, so dass ich diese Variante Anfaengern nicht empfehle.
@@ -89,7 +89,7 @@ Die "voll asynchronen" Pins sind beim TiNo uebrigens nur Pins 10,14,18, und 22. 
     (Randnotitz: wenn man regelmaessig mit dem Debugger arbeitet, wird man denkfaul. Ich benutze den Debugger sehr sehr selten, nur wenn ich gar nicht mehr weiter komme.)
 
 
-#Einstellungen in der Arduino IDE
+# Einstellungen in der Arduino IDE
 MegaCoreX installieren (link)
 Fuer den TiNo2: Boardsmanager -> MegaCoreX
 
