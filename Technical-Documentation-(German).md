@@ -11,13 +11,13 @@
 - [Mechanik](#mechanik) (Gehäuse)
 
 ## Beschreibung des Projekts TiNo2
-Der TiNo2 Sensor macht periodisch eine Messung, z.B. der Umgebungstemperatur und sendet das Ergebnis mit einer kurzen HF Aktivität ("Puls") an eine Basisstation. Diese bereitet das Signal auf und speichert das Ergebnis in einer Datenbank, die z.B. von einem Cloud Service ausgewertet werden kann. Der TiNo2 kann gleichzeitig auch Überwachungsaufgaben übernehmen, wie z.B das Öffnen einer Türe melden. 
+Das Funksystem ist sternfoermig aufgebaut und besteht aus Sendern (Sensoren), Aktoren (Empfaengern die eine Aktion ausloesen) und einem Gateway. Der TiNo2 Sensor macht periodisch eine Messung, z.B. der Umgebungstemperatur und sendet das Ergebnis mit einer kurzen HF Aktivität ("Puls") an das Gateway. Dieses bereitet das Signal auf und speichert das Ergebnis in einer Datenbank, die z.B. von einem Cloud Service ausgewertet werden kann. Der TiNo2 Sensor kann gleichzeitig auch Überwachungsaufgaben übernehmen, wie z.B das Öffnen einer Türe melden. 
 
-Diese Entwicklung ist diem 2. Generation des Projekts [TiNo](https://github.com/nurazur/TiNo). Im Wesentlichen wird der bekannte Prozessor ATmega328P durch einen modernen AVR ersetzt. im ersten Schritt ist dies ein ATmega4808, welcher eine Reihe von Verbesserungen und Erweiterungen bietet. 
+Diese Entwicklung ist die zweite Generation des Projekts [TiNo](https://github.com/nurazur/TiNo). Im Wesentlichen wird der bekannte Prozessor ATmega328P durch einen modernen AVR ersetzt. im ersten Schritt ist dies ein ATmega4808, welcher eine Reihe von Verbesserungen und Erweiterungen bietet. 
 
 ## Das Konzept
 ### Minimale Kosten:
-Momentan ist die Auswahl des AVR64DD28 Processors mit dem RFM69CW HF-Modul die kostengünstigste Variante. Weiterhin kann auf LDO's oder DC-DC Konverter verzichtet werden, da alle Module direkt mit einer 3V CR2032 Batterie, einer CR2450 Batterie oder einer 3V 1/2 AA Batterie betrieben werden können. Als Gehäuse für die Indoor-Variante kommt nur ein preisgünstiges PVC Standardgehäuse infrage, was leider nicht gerade stylisch daher kommt.  
+Momentan ist die Auswahl des AVR64DD28 Processors mit dem RFM69HCW HF-Modul die kostengünstigste Variante. Weiterhin kann auf LDO's oder DC-DC Konverter verzichtet werden, da alle Module direkt mit einer 3V CR2032 Batterie, einer CR2450 Batterie oder einer 3V 1/2 AA Batterie betrieben werden können. Als Gehäuse für die Indoor-Variante kommt nur ein preisgünstiges PVC Standardgehäuse infrage, was leider nicht gerade stylisch daher kommt.  
 
 ### minimale Grösse
 Aufgrund der verwendeten Frequenzen kann man die Baugrösse eines Sensors nicht beliebig verkleinern ohne grosse Zugeständnisse an die Performance zu machen. 
@@ -28,21 +28,21 @@ Konsequente Umsetzung der Möglichkeiten des Prozessors. Optimierung der HF Para
 Die Lebensdauer der Batterie hängt vom Einsatzfall ab. Sie setzt sich im Wesentlichen aus den vier folgenden Komponenten zusammen: 
 1. die Batterie. Der TiNo2 hat einen CR2032 Knopfzellenhalter eingebaut. Eine CR2032 hat geschätzt 200mAh nutzbare Kapazität.
 2. die Energie die bei einem Sendeimpuls verbraucht wird. In diesem Projekt habe ich die Dauer des Impulses sowie seine Leistung optimiert. Gegenüber dem TiNo konnte ich beim TiNo2 den Strombedarf per Puls nocheinmal um 20% senken. 
-3. der Ruhestrom. Die modernen AVR's ziehen mit oder ohne Uhrenquarz etwa 2µA Ruhestrom. Der externe Uhrenquarz ergibt beim TiNo2 nur dann Sinn, wenn man das Timing quarzgenau gestalten will. 32.678MHz arbeitet der Prozessor im Sleep Modus wie eine RTC (Real Time Clock), ich habe Ruheströme von 1.2µA gemessen. Ohne den Uhrenquarz verwendet man den internen RC Oszillator, da messe  ich ca. 4µA, das ist aber immer noch ein sehr guter Wert.
+3. der Ruhestrom. Die modernen AVR's ziehen mit oder ohne Uhrenquarz etwa 2µA Ruhestrom. Der externe Uhrenquarz ergibt beim TiNo2 nur dann Sinn, wenn man die Zeitintervalle quarzgenau gestalten will. 
 4. die Anzahl der Sendepulse pro Zeit. bei einer Rate von einem Puls pro Minute überwiegt der Stromverbrauch der Sendepulse. Bei einer Rate von einem Puls pro Stunde überwiegt der Stromverbrauch durch den Ruhestrom. 
 Bei einem typischen Temperatur/Luftfeuchte Sensor, der alle 30 Minuten eine Messung sendet kann eine CR2032 Zelle 5 Jahre oder länger halten.
 [In meinem Blog](https://nurazur.wordpress.com/2018/02/25/batterielebensdauer-eines-tx-nodes-verlaengern-mit-einem-32-768-khz-quarz/) gibts das Ganze sehr ausführlich erklärt.
 ### maximale Reichweite
-Optimierung des Layouts. Optimierung der HF Parameter. Dadurch verringert sich die Eingangsempfindlichkeit drastisch. Optimierung des HF Treibers um maximale Sendeleistung zu erreichen.
+Gegenüber dem TiNo hat der TiNo2 eine optionale interne Antenne, welche u.U eine Richtwirkung hat und durch Gegenstände in der unmittelbaren Nähe verstimmt werden kann. deshalb kann auch der TiNo2 alternativ mit der Drahtantenne betrieben werden. 
 ### maximale Sicherheit
 Das Sendeprotokoll ist verschlüsselt. Der Schlüssel kann nicht aus dem Flash gelesen werden wenn das Basisband versperrt wurde. Um zu verhindern dass ein einmal aufgezeichnetes Signal bei Wiederholung etwas auslöst wird ein "rolling code" verwendet, der sicherstellt dass jedes Protokoll "einmalig" ist.
 ### Einfachheit
-Da gibts noch Raum für Verbesserung.
+Ganz einfach: so einfach wie moeglich, nur so kompliziert wie unbedingt noetig. Ist trotzdem nicht einfach genug. Ich arbeite daran. 
 #### Plug&Play Firmware
 Es wird ein Modul im Boards Manager der Arduino IDE bereitgestellt.
 #### Unkomplizierte Hardware
 ## Wie Funktionierts?
-Ein TiNo ist ein Sensor der periodisch eine Messung vornimmt und diese per Funksignal an ein Gateway überträgt.  Dieses Gateway besteht normalerweise aus einem als Empfänger konfigurierten TiNo der an einen Raspberry Pi über dessen seriellen Port angeschlossen ist. Das Gateway empfängt die Funksignale, dekodiert sie und wenn die Daten sinnvoll sind werden diese an den Raspberry Pi weitergegeben. Ausserdem quittiert das Gateway die Nachricht auf Aufforderung. Das zwischen Gateway und Raspberry von mir verwendete Protokoll ist einfach, könnte aber im Prinzip jedem beliebigen Standard folgen, z.B. RFLink. 
+Ein TiNo ist ein Sensor der periodisch eine Messung vornimmt und diese per Funksignal an ein Gateway überträgt.  Dieses Gateway besteht normalerweise aus einem als Empfänger konfigurierten TiNo der an einen Raspberry Pi über dessen seriellen Port angeschlossen ist. Das Gateway empfängt die Funksignale, dekodiert sie und wenn die Daten sinnvoll sind werden diese an den Raspberry Pi weitergegeben. Ausserdem quittiert das Gateway die Nachricht auf Aufforderung. Das zwischen Gateway und Raspberry von mir verwendete Protokoll ist einfach, könnte aber im Prinzip jedem beliebigen Standard folgen. 
 TiNos können standardmässig auch auf externe Signale reagieren, z.B Tueröffner Kontakte. 
 Auf dem Raspberry Pi läuft ein Python Programm, welches die vom Gateway ankommenden Pakete aufbereitet und in eine Datenbank schreibt. Eine Web Applikation kann dann auf diese Daten zugreifen und daraus Graphiken etc machen. Dies ist aber (noch) nicht Gegenstand des TiNo Projekts. 
 
@@ -51,14 +51,14 @@ Um eine Funkverbindung herzustellen braucht man zwei TiNos, einen als Sensor kon
 ### Hardwarearchitektur
 Die TiNo Boards sind so einfach wie möglich aufgebaut:
 - direkt von einer 3V  Batterie gespeist
-- ATMega328p-au Prozessor
-- RFM69CW oder RFM69HCW oder RFM95 Modul von HopeRF
-- Footprint für einen HTU21D/SHT20/SHT21/SHT25 ist auf der Leiterplatte
+- AVR Prozessor
+- RFM69HCW oder RFM95 Modul von HopeRF
+- Footprint für einen SHTC3 und einen SHT4x ist auf der Leiterplatte
 - Anschlussmöglichkeiten für einen I2C Sensor beliebiger Wahl. 
 - Ein Batteriehalter
-- ISP (in-System-Programming) Adapter, 2x3 Pin Leiste
-- FTDI Adapter, 1x6 Pin Leiste
-- je nach Board verschiedene GPIO's die man für alle möglichen digitalen Ereignisse (z.B. Tastendruck) konfigurieren kann
+- UPDI Pin zum Flashen
+- FTDI Adapter Anschluss, 1x6 Pin Leiste
+- je nach Board verschiedene GPIO's die man für alle möglichen analogen und/oder digitalen Ereignissen (z.B. Tastendruck) konfigurieren kann
 - Status LED
 - auf manchen Boards ist eine optionale SMA Buchse vorgesehen (externe Antenne)
 - alle Boards sind jeweils für ein bestimmtes Gehäuse konzipiert, können aber auch anderweitig eingesetzt werden. 
