@@ -69,8 +69,7 @@ Die Flanke bei der ein Interrupt ausloest kann man nur bei 2 Pins pro Port defin
 Die "voll asynchronen" Pins sind beim TiNo uebrigens nur Pins 10,14,18, und 22. Die anderen theoretisch vorhandenen voll asynchronen Pins haben andere Funktionen wie z.B. I2C oder SPI Bus.
 
 # I2C, SPI und Sensor Bibliotheken
-    Die I2C Bibliotheken vom TiNo konnte ich 1:1 auf den TiNo2 uebertragen. Es gab keinerlei Probleme. 
-    Anders als beim TiNo moechte ich aber nur noch Bibliotheken unveraendert uebernehmen. Deshalb wird es beim TiNo2 keine I2C Emulation ("SoftI2C" oder "SoftwareWire") geben. Alle verwendeten Bibliotheken stuetzen sich auf "Wire", dem im MegaCoreX integrierten TWI Interface.
+Die I2C Bibliotheken vom TiNo konnte ich 1:1 auf den TiNo2 uebertragen. Es gab keinerlei Probleme. Anders als beim TiNo moechte ich aber nur noch Bibliotheken unverändert uebernehmen. Deshalb wird es beim TiNo2 keine I2C Emulation ("SoftI2C" oder "SoftwareWire") geben. Alle verwendeten Bibliotheken stuetzen sich auf "Wire", dem im MegaCoreX integrierten TWI Interface.
 
 # Wahl eines neuen Feuchtigkeitssensors
     SHT21, HTU21D und SHT31 sind in die Jahre gekommen. Von Sensirion gibt es einen interessanten Ersatz, den SHTC3, welcher in etwa die selben Daten aufweist wie ein SHT21, aber speziell fuer batteriebetriebene Anwendungen als low-cost IC konzipiert ist. 
