@@ -10,27 +10,25 @@
 - [Leiterplatten](#leiterplatten)
 - [Mechanik](#mechanik) (Gehäuse)
 
-## Beschreibung des Projekts
+## Beschreibung des Projekts TiNo2
 Der TiNo2 Sensor macht periodisch eine Messung, z.B. der Umgebungstemperatur und sendet das Ergebnis mit einer kurzen HF Aktivität ("Puls") an eine Basisstation. Diese bereitet das Signal auf und speichert das Ergebnis in einer Datenbank, die z.B. von einem Cloud Service ausgewertet werden kann. Der TiNo2 kann gleichzeitig auch Überwachungsaufgaben übernehmen, wie z.B das Öffnen einer Türe melden. 
 
-Diese Entwicklung baut auf dem Projekt [TiNo](https://github.com/nurazur/TiNo) auf. Ergebnis dieses Projekts waren die "TinyTx4" und "TinyRX3" Platinen auf der Basis des ATtiny84a Prozessors.
-Zunächst ging es um technische Verbesserungen: Optimierung des Link-Budgets, ein binäres, wesentlich kürzeres Protokoll, Verbesserungen beim Stromverbrauch und beim Ruhestrom, ich experimentierte HF-seitig unter anderem mit FEC (Forward Error Correction), Interleavern, Baud Raten und Filterbandbreiten, und schliesslich war klar: ein anderer Prozessor muss her, der ATtiny mit seinen 8kB Flash kann nicht mithalten.
-Ich habe dann die TiNo Platinen an das Gehäuse und ihren Zweck angepasst und nicht umgekehrt. 
-Herausgekommen ist ein in allen Parametern optimierter Funksensor in der Grösse einer Streichholzschachtel, welchen ich TINO = **TI**ny **NO**de nenne. Später kann man daraus dann das **TI**ny **N**etw**O**rk machen, denn auf der Softwareseite, speziell am Gateway gibt es noch unendlich viel Arbeit.
+Diese Entwicklung ist diem 2. Generation des Projekts [TiNo](https://github.com/nurazur/TiNo). Im Wesentlichen wird der bekannte Prozessor ATmega328P durch einen modernen AVR ersetzt. im ersten Schritt ist dies ein ATmega4808, welcher eine Reihe von Verbesserungen und Erweiterungen bietet. 
 
 ## Das Konzept
 ### Minimale Kosten:
-Momentan ist die Auswahl des ATMega328 Processors mit dem RFM69CW HF-Modul die kostengünstigste Variante. Weiterhin kann auf LDO's oder DC-DC Konverter verzichtet werden, da alle Module direkt von einer 3V CR2032 Zelle, zwei AAA Batterien oder zwei AA Batterien betrieben werden können. Weitere Kosteneinsparungen können durch verkleinern der Leiterplatte erzielt werden, so kann man sog. Nutzen (Panels) erzeugen bei denen das selbe Layout 4/6/8 mal auf eine Leiterplatte gebracht wird. 
+Momentan ist die Auswahl des AVR64DD28 Processors mit dem RFM69CW HF-Modul die kostengünstigste Variante. Weiterhin kann auf LDO's oder DC-DC Konverter verzichtet werden, da alle Module direkt mit einer 3V CR2032 Batterie, einer CR2450 Batterie oder einer 3V 1/2 AA Batterie betrieben werden können. Als Gehäuse für die Indoor-Variante kommt nur ein preisgünstiges PVC Standardgehäuse infrage, was leider nicht gerade stylisch daher kommt.  
+
 ### minimale Grösse
 Aufgrund der verwendeten Frequenzen kann man die Baugrösse eines Sensors nicht beliebig verkleinern ohne grosse Zugeständnisse an die Performance zu machen. 
 Mit Platinenabmessungen von ca. 35 x 50 mm habe ich im 868MHz ISM Band gute Erfahrungen gemacht. Im 433MHz ISM Band funktioniert das ebenfalls durchaus zufriedenstellend. 
 ### minimaler Stromverbrauch
-Konsequente Umsetzung der Möglichkeiten des ATMega328 Prozessors. Optimierung der HF Parameter. Optimierung der Stromversorgung. Verwendung stromsparender Sensoren.
+Konsequente Umsetzung der Möglichkeiten des Prozessors. Optimierung der HF Parameter. Optimierung der Stromversorgung. Verwendung stromsparender Sensoren.
 ### maximale Batterielebensdauer
 Die Lebensdauer der Batterie hängt vom Einsatzfall ab. Sie setzt sich im Wesentlichen aus den vier folgenden Komponenten zusammen: 
-1. die Batterie. Der TiNo hat einen CR2032 Knopfzellenhalter eingebaut. Eine CR2032 hat geschätzt 200mAh nutzbare Kapazität.
-2. die Energie die bei einem Sendeimpuls verbraucht wird. In diesem Projekt habe ich die Dauer des Impulses sowie seine Leistung optimiert. 
-3. der Ruhestrom. Auch der Ruhestrom wurde optimiert. Mit externem Uhrenquarz 32.678MHz arbeitet der Prozessor im Sleep Modus wie eine RTC (Real Time Clock), ich habe Ruheströme von 1.2µA gemessen. Ohne den Uhrenquarz verwendet man den internen RC Oszillator, da messe ich ca. 4µA, das ist aber immer noch ein sehr guter Wert.
+1. die Batterie. Der TiNo2 hat einen CR2032 Knopfzellenhalter eingebaut. Eine CR2032 hat geschätzt 200mAh nutzbare Kapazität.
+2. die Energie die bei einem Sendeimpuls verbraucht wird. In diesem Projekt habe ich die Dauer des Impulses sowie seine Leistung optimiert. Gegenüber dem TiNo konnte ich beim TiNo2 den Strombedarf per Puls nocheinmal um 20% senken. 
+3. der Ruhestrom. Die modernen AVR's ziehen mit oder ohne Uhrenquarz etwa 2µA Ruhestrom. Der externe Uhrenquarz ergibt beim TiNo2 nur dann Sinn, wenn man das Timing quarzgenau gestalten will. 32.678MHz arbeitet der Prozessor im Sleep Modus wie eine RTC (Real Time Clock), ich habe Ruheströme von 1.2µA gemessen. Ohne den Uhrenquarz verwendet man den internen RC Oszillator, da messe  ich ca. 4µA, das ist aber immer noch ein sehr guter Wert.
 4. die Anzahl der Sendepulse pro Zeit. bei einer Rate von einem Puls pro Minute überwiegt der Stromverbrauch der Sendepulse. Bei einer Rate von einem Puls pro Stunde überwiegt der Stromverbrauch durch den Ruhestrom. 
 Bei einem typischen Temperatur/Luftfeuchte Sensor, der alle 30 Minuten eine Messung sendet kann eine CR2032 Zelle 5 Jahre oder länger halten.
 [In meinem Blog](https://nurazur.wordpress.com/2018/02/25/batterielebensdauer-eines-tx-nodes-verlaengern-mit-einem-32-768-khz-quarz/) gibts das Ganze sehr ausführlich erklärt.
