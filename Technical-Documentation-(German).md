@@ -67,31 +67,34 @@ Die TiNo Boards sind so einfach wie möglich aufgebaut:
 ### Softwarearchitektur
 ![TiNo Sensor Software Architektur](https://github.com/nurazur/TiNo/blob/master/sw_flow.jpg)
 
-# Installation
 ## IDE Einrichten
 
 1. Installiere MegaCoreX
 2. Installiere TiNo2 Bibliotheken
 
-## Installation von MegaCoreX ueber Boards Manager
-* Open Arduino IDE.
-* Open the **File > Preferences** menu item.
-* Enter the following URL in **Additional Boards Manager URLs**:
+### Installation von MegaCoreX über Boards Manager
+* Arduino IDE starten.
+* `File->Preferences` öffnen.
+* Unter `Additional Boards Manager URL's` diesen Link eintragen:
     ```
     https://mcudude.github.io/MegaCoreX/package_MCUdude_MegaCoreX_index.json
     ```
-* Separate the URLs using a comma ( **,** ) if you have more than one URL
-* Open the **Tools > Board > Boards Manager...** menu item.
-* Wait for the platform indexes to finish downloading.
-* Scroll down until you see the **MegaCoreX** entry and click on it.
-* Click **Install**.
-* After installation is complete close the **Boards Manager** window.
+* Einträge mit einem Komma ( **,** ) trennen, wenn es mehr als einen URL Eintrag gibt.
+* Boards Manager öffnen: Auf **Tools > Board > Boards Manager...** Klicken.
+* Jetzt werden die vorhandenen Platformen heruntergeladen. Warte bis der Vorgang beendet ist.
+* Suche den Eintrag **MegaCoreX** und klicke drauf.
+* Klick **Install**.
+* Nachdem der Installationsvorgang beendet ist, schliesse das **Boards Manager** Fenster.
 
-## Manuelle Installation der MegacoreX Bibliothek
-Click on the "Download ZIP" button. Extract the ZIP file, and move the extracted folder to the location "**~/Documents/Arduino/hardware**". Create the "hardware" folder if it doesn't exist.
-Open Arduino IDE and a new category in the boards menu called "MegaCoreX" will show up.
+### Manuelle Installation der MegacoreX Bibliothek
+* Öffne die Seite von[MegacoreX](https://github.com/MCUdude/MegaCoreX)
+* Lade die Bibliothek herunter, klicke **Code - >  Download-ZIP**. 
+* Extrahiere die Datei in einem Ordner. 
+* in dem Ordner wo sonst die Sketches stehen, generieren den Ordner **hardware**, wenn er nicht bereits existiert. 
+* Bewege die zuvor extrahierte Bibliothek in den Ordner **hardware** Click on the "Download ZIP" button. 
+* Öffne die Arduino IDE. Im Boards Menü taucht jetzt eine neue Kathegorie "MegacoreX" auf. 
 
-## Installation des TiNo2 Pakets
+### Installation des TiNo2 Pakets
 * Open Arduino IDE.
 * Open the **File > Preferences** menu item.
 * Enter the following URL in **Additional Boards Manager URLs**:
