@@ -72,7 +72,7 @@ Die TiNo Boards sind so einfach wie möglich aufgebaut:
 1. Installiere MegaCoreX
 2. Installiere TiNo2 Bibliotheken
 
-### Installation von MegaCoreX über Boards Manager
+### Installation der MegaCoreX Bibliothek über Boards Manager (Normalfall)
 * Arduino IDE starten.
 * `File->Preferences` öffnen.
 * Unter `Additional Boards Manager URL's` diesen Link eintragen:
@@ -86,7 +86,7 @@ Die TiNo Boards sind so einfach wie möglich aufgebaut:
 * Klick **Install**.
 * Nachdem der Installationsvorgang beendet ist, schliesse das **Boards Manager** Fenster.
 
-### Manuelle Installation der MegacoreX Bibliothek
+### Manuelle Installation der MegacoreX Bibliothek (alternativ)
 * Öffne die Seite von[MegacoreX](https://github.com/MCUdude/MegaCoreX)
 * Lade die Bibliothek herunter, klicke **Code - >  Download-ZIP**. 
 * Extrahiere die Datei in einem Ordner. 
@@ -95,40 +95,32 @@ Die TiNo Boards sind so einfach wie möglich aufgebaut:
 * Öffne die Arduino IDE. Im Boards Menü taucht jetzt eine neue Kathegorie "MegacoreX" auf. 
 
 ### Installation des TiNo2 Pakets
-* Open Arduino IDE.
-* Open the **File > Preferences** menu item.
-* Enter the following URL in **Additional Boards Manager URLs**:
+* Arduino IDE starten.
+* `File->Preferences` öffnen.
+* Unter `Additional Boards Manager URL's` diesen Link eintragen:
     ```
     https://raw.githubusercontent.com/nurazur/TiNo2/master/package_nurazur_TiNo2_index.json
     ```
-* Separate the URLs using a comma ( **,** ) if you have more than one URL
-* Open the **Tools > Board > Boards Manager...** menu item.
-* Wait for the platform indexes to finish downloading.
-* Scroll down until you see the **nurazur TiNo2 Boards** entry and click on it.
-* Click **Install**.
-* After installation is complete close the **Boards Manager** window.
+* URL Einträge mit einem Komma ( **,** ) trennen
+* Boards Manager öffnen: Auf **Tools > Board > Boards Manager...** Klicken.
+* Jetzt werden die vorhandenen Platformen heruntergeladen. Warte bis der Vorgang beendet ist.
+* Suche den Eintrag **nurazur TiNo2 Boards** und klicke drauf.
+* Klick **Install**. Dies installiert die Bibliotheken die zum Betrieb des Funkprotokolls gebraucht werden.
+* Nachdem der Installationsvorgang beendet ist, schliesse das **Boards Manager** Fenster.
 
-- Arduino IDE starten.
-- `File->Preferences` öffnen.
-- Unter `Additional Boards Manager URL's` diesen Link eintragen:
-`https://raw.githubusercontent.com/nurazur/TiNo2/master/package_nurazur_TiNo2_index.json`
-- Navigiere zu `Tools->Board`: eine lange Spalte öffnet sich. Ganz oben auf `Boards Manager...` klicken
-- Im Boards Manager nach `nurazur TiNo2 Boards` suchen.
-- Auf `Install` klicken. 
-Dies installiert die Bibliotheken die zum Betrieb des Funkprotokolls gebraucht werden. 
+### Bootloader flashen (einmaliger Vorgang)
+Anders als bei seinem Vorgänger brauchen beim TiNo2 keine "Fuses" explizit programmiert werden. Dies geschieht jetzt jedesmal wenn ein Sketch geflasht wird. 
+Das Flashen eines Bootloaders ist optional, aber ich empfehle es weil man dann zum Flashen von Sketchen keinen Programmer mehr braucht. 
+1. Programmer an den UPDI Pin des Boards anschliessen
+2. Programmer im Menüpunkt "Programmer" auswählen. 
+3. COM Port des Programmers auswählen `Tools->Port`
+4. Klick auf `Tools->Burn Bootloader`
+Dieser Vorgang wird im Kapitel "Kompilieren und Flashen" genauer beschrieben.
+
 ### Empfänger (Gateway)
-Der Empfänger oder besser "Gateway" wird für ein Board mit 8 MHz Taktfrequenz kompiliert. 
-hierzu je nach Wahl die Version `Tools->Setup->Gateway, 8MHz, internal Osc` (ohne Bootloader) oder `Setup->Gateway, 8MHz, int.Osc., bootloader` (mit Bootloader)
- auswählen. Dann müssen die "Fuses" dementsprechend programmiert werden. 
-Dies sind drei Byte geschützter Speicher im Prozessor, die das Verhalten des Prozessors bestimmen; was die einzelnen Bits im Einzelnen bedeuten steht im Datenblatt des Prozessors.
-Auf [dieser Webseite](http://www.engbedded.com/fusecalc) kann man die Fuses bestimmen, bzw. dekodieren was sie bedeuten. Im Wesentlichen stellen wir hier ein mit welchem Takt der Prozessor arbeiten soll, ob mit externem Quarz oder internem Taktgeber und ob ein Bootloader verwendet werden soll oder nicht.
+Der Empfänger oder besser "Gateway" wird für ein Board mit 16 MHz Taktfrequenz kompiliert. Hierzu in der Arduino IDE das Board "TiNo2 receiver" in der Board Gruppe "TiNo2-megaavr" auswählen. Dies ist die Standardvariante, die einen Bootloader voraussetzt. Um einen Sketch ohne vorhandenen Bootloader zu programmieren, wählt man das Board "TiNo2 (ATmega4808)" aus. Damit bekommt man im Board Menü mehrere Parameter zur Auswahl, darunter "Bootloader Yes / No". 
 
-In der Arduino IDE wird dieser Vorgang zusammen mit dem Flashen des Bootloaders vorgenommen. Dies macht man für jedes Board genau einmal, danach kann man Sketches flashen ohne die Fuses brennen zu müssen. Der Ausdruck "Burn Bootloader" ist etwas verwirrend, denn wenn wir die Variante ohne Bootloader wählen, müssen wir diesen Vorgang dennoch durchführen um die Fuses zu "brennen".
-
-Fuses flashen (einmaliger Vorgang):
-1. Programmer an den ISP des Boards anschliessen
-2. COM Port des Programmers auswählen `Tools->Port`
-3. Klick auf `Tools->Burn Bootloader` 
+ 
 
 Alternativ kann man, wenn man ein Poweruser ist, das Tool *avrdude* einrichten und direkt von der Kommandozeile aus verwenden. Dies hat eine Reihe von Vorteilen, da man damit einfach die Fuses abfragen kann, das EEPROM löschen/flashen oder auch fertig kompilierte .hex Dateien direkt auf das Board flashen kann ohne mühsam durch die Arduino IDE klicken zu müssen.
 ### Sender 
