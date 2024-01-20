@@ -3,7 +3,7 @@
 - [Das Konzept](#das-konzept)
 - [Wie Funktionierts?](#wie-funktionierts)
 - [IDE Einrichten](#ide-einrichten)
-- [Software Kompilieren und Flashen](#software-kompilieren-und-flashen)
+- [Firmware Kompilieren und Flashen](#software-kompilieren-und-flashen)
 - [Nodes Konfigurieren](#nodes-konfigurieren)
 - [Nachbau](#nachbau)
 - [Elektronik](#elektronik)
@@ -68,7 +68,6 @@ Die TiNo Boards sind so einfach wie möglich aufgebaut:
 ![TiNo Sensor Software Architektur](https://github.com/nurazur/TiNo/blob/master/sw_flow.jpg)
 
 ## IDE Einrichten
-
 1. Installiere MegaCoreX
 2. Installiere TiNo2 Bibliotheken
 
@@ -115,7 +114,7 @@ Das Flashen eines Bootloaders ist optional, aber ich empfehle es weil man dann z
 2. Programmer im Menüpunkt "Programmer" auswählen. 
 3. COM Port des Programmers auswählen `Tools->Port`
 4. Klick auf `Tools->Burn Bootloader`
-Dieser Vorgang wird im Kapitel "Kompilieren und Flashen" genauer beschrieben.
+Dieser Vorgang wird im Kapitel Firmware Kompilieren und Flashen genauer beschrieben.
 
 ### Empfänger (Gateway)
 Der Empfänger oder besser "Gateway" wird für ein Board mit 16 MHz Taktfrequenz kompiliert. Hierzu in der Arduino IDE das Board "TiNo2 receiver" in der Board Gruppe "TiNo2-megaavr" auswählen. Dies ist die Standardvariante, die einen Bootloader voraussetzt. Um einen Sketch ohne vorhandenen Bootloader zu programmieren, wählt man das Board "TiNo2 (ATmega4808)" aus. Damit bekommt man im Board Menü mehrere Parameter zur Auswahl, darunter "Bootloader Yes / No". 
@@ -136,7 +135,7 @@ Folgende Bibliotheken braucht man zusätzlich zur Installation des TiNo Boards:
 
 Diese Bibliotheken sind nicht mit im TiNo Package enthalten (derzeit). *HTU21D_SoftwareWire* und *SHT3x_SoftwareWire* sind im TiNo Github Repository, müssen aber von Hand in das library Verzeichnis übertragen werden. Der Gedanke dahinter ist dass man die Bibliotheken ja auch für was anderes als TiNo verwenden kann.
 
-## Kompilieren und Flashen
+## Firmware Kompilieren und Flashen
 Dazu braucht man, zumindest kurzfristig, einen Programmer mit [ISP Adapter](https://www.arduino.cc/en/Tutorial/ArduinoISP). 
 Zum Flashen der Boards gibt es zwei Konzepte. In beiden Fällen braucht man einen Programmer mit [ISP Adapter](https://www.arduino.cc/en/Tutorial/ArduinoISP).
 Diesen kann man sich leicht mit einem Arduino UNO oder einem Arduino Nano selbst herstellen. Die Alternativen sind:
