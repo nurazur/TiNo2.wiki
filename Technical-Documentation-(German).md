@@ -72,7 +72,7 @@ Die TiNo Boards sind so einfach wie möglich aufgebaut:
 - Arduino IDE starten.
 - `File->Preferences` öffnen.
 - Unter `Additional Boards Manager URL's` diesen Link eintragen:
-`https://raw.githubusercontent.com/nurazur/TiNo/master/package_tino_index.json`
+`https://raw.githubusercontent.com/nurazur/TiNo2/master/package_nurazur_TiNo2_index.json`
 - Navigiere zu `Tools->Board`: eine lange Spalte öffnet sich. Ganz oben auf `Boards Manager...` klicken
 - Im Boards Manager nach `Tiny Node AVR Boards` suchen.
 - Auf `Install` klicken. 
