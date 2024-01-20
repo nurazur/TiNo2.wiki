@@ -11,9 +11,9 @@
 - [Mechanik](#mechanik) (Gehäuse)
 
 ## Beschreibung des Projekts TiNo2
-Das Funksystem ist sternfoermig aufgebaut und besteht aus Sendern (Sensoren), Aktoren (Empfaengern die eine Aktion ausloesen) und einem Gateway. Der TiNo2 Sensor macht periodisch eine Messung, z.B. der Umgebungstemperatur und sendet das Ergebnis mit einer kurzen HF Aktivität ("Puls") an das Gateway. Dieses bereitet das Signal auf und speichert das Ergebnis in einer Datenbank, die z.B. von einem Cloud Service ausgewertet werden kann. Der TiNo2 Sensor kann gleichzeitig auch Überwachungsaufgaben übernehmen, wie z.B das Öffnen einer Türe melden. 
+Das Funksystem ist sternförmig aufgebaut und besteht aus Sendern (Sensoren), Aktoren (Empfängern die eine Aktion auslösen) und einem Gateway. Der TiNo2 Sensor macht periodisch eine Messung, z.B. der Umgebungstemperatur und sendet das Ergebnis mit einer kurzen HF Aktivität ("Puls") an das Gateway. Dieses bereitet das Signal auf und speichert das Ergebnis in einer Datenbank, die z.B. von einem Cloud Service ausgewertet werden kann. Der TiNo2 Sensor kann gleichzeitig auch Überwachungsaufgaben übernehmen, wie z.B das Öffnen einer Türe melden. 
 
-Diese Entwicklung ist die zweite Generation des Projekts [TiNo](https://github.com/nurazur/TiNo). Im Wesentlichen wird der bekannte Prozessor ATmega328P durch einen modernen AVR ersetzt. im ersten Schritt ist dies ein ATmega4808, welcher eine Reihe von Verbesserungen und Erweiterungen bietet. 
+Diese Entwicklung ist die zweite Generation des Projekts [TiNo](https://github.com/nurazur/TiNo). Im Wesentlichen wird der bekannte Prozessor ATmega328P durch einen modernen AVR ersetzt. im ersten Schritt ist dies ein ATmega4808, welcher eine Reihe von Verbesserungen und Erweiterungen bietet. In einem zweiten Schritt kann der AVR64DD32 eingesetzt werden, welcher zum ATmega4808 pin-kompatibel ist. 
 
 ## Das Konzept
 ### Minimale Kosten:
@@ -67,14 +67,50 @@ Die TiNo Boards sind so einfach wie möglich aufgebaut:
 ### Softwarearchitektur
 ![TiNo Sensor Software Architektur](https://github.com/nurazur/TiNo/blob/master/sw_flow.jpg)
 
-
+# Installation
 ## IDE Einrichten
+
+1. Installiere MegaCoreX
+2. Installiere TiNo2 Bibliotheken
+
+## Installation von MegaCoreX ueber Boards Manager
+* Open Arduino IDE.
+* Open the **File > Preferences** menu item.
+* Enter the following URL in **Additional Boards Manager URLs**:
+    ```
+    https://mcudude.github.io/MegaCoreX/package_MCUdude_MegaCoreX_index.json
+    ```
+* Separate the URLs using a comma ( **,** ) if you have more than one URL
+* Open the **Tools > Board > Boards Manager...** menu item.
+* Wait for the platform indexes to finish downloading.
+* Scroll down until you see the **MegaCoreX** entry and click on it.
+* Click **Install**.
+* After installation is complete close the **Boards Manager** window.
+
+## Manuelle Installation der MegacoreX Bibliothek
+Click on the "Download ZIP" button. Extract the ZIP file, and move the extracted folder to the location "**~/Documents/Arduino/hardware**". Create the "hardware" folder if it doesn't exist.
+Open Arduino IDE and a new category in the boards menu called "MegaCoreX" will show up.
+
+## Installation des TiNo2 Pakets
+* Open Arduino IDE.
+* Open the **File > Preferences** menu item.
+* Enter the following URL in **Additional Boards Manager URLs**:
+    ```
+    https://raw.githubusercontent.com/nurazur/TiNo2/master/package_nurazur_TiNo2_index.json
+    ```
+* Separate the URLs using a comma ( **,** ) if you have more than one URL
+* Open the **Tools > Board > Boards Manager...** menu item.
+* Wait for the platform indexes to finish downloading.
+* Scroll down until you see the **nurazur TiNo2 Boards** entry and click on it.
+* Click **Install**.
+* After installation is complete close the **Boards Manager** window.
+
 - Arduino IDE starten.
 - `File->Preferences` öffnen.
 - Unter `Additional Boards Manager URL's` diesen Link eintragen:
 `https://raw.githubusercontent.com/nurazur/TiNo2/master/package_nurazur_TiNo2_index.json`
 - Navigiere zu `Tools->Board`: eine lange Spalte öffnet sich. Ganz oben auf `Boards Manager...` klicken
-- Im Boards Manager nach `Tiny Node AVR Boards` suchen.
+- Im Boards Manager nach `nurazur TiNo2 Boards` suchen.
 - Auf `Install` klicken. 
 Dies installiert die Bibliotheken die zum Betrieb des Funkprotokolls gebraucht werden. 
 ### Empfänger (Gateway)
