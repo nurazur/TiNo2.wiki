@@ -63,7 +63,7 @@ Die TiNo Boards sind so einfach wie möglich aufgebaut:
 - auf manchen Boards ist eine optionale SMA Buchse vorgesehen (externe Antenne)
 - alle Boards sind jeweils für ein bestimmtes Gehäuse konzipiert, können aber auch anderweitig eingesetzt werden. 
 ![TiNo HP Anschlüsse Oberseite](https://github.com/nurazur/TiNo2/blob/master/Pics/V3C_Top_labels.jpg)
-![TiNo HP Anschlüsse Unterseite](https://github.com/nurazur/TiNo/blob/master/TiNo-HP-Bottom-Pinout.jpg)
+![TiNo HP Anschlüsse Unterseite](https://github.com/nurazur/TiNo2/blob/master/Pics/V3C_bottom_labels.jpg)
 ### Softwarearchitektur
 ![TiNo Sensor Software Architektur](https://github.com/nurazur/TiNo/blob/master/sw_flow.jpg)
 
