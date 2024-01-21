@@ -107,16 +107,6 @@ Die TiNo Boards sind so einfach wie möglich aufgebaut:
 * Klick **Install**. Dies installiert die Bibliotheken die zum Betrieb des Funkprotokolls gebraucht werden.
 * Nachdem der Installationsvorgang beendet ist, schliesse das **Boards Manager** Fenster.
 
-### Bootloader flashen (einmaliger Vorgang)
-Anders als bei seinem Vorgänger brauchen beim TiNo2 keine "Fuses" explizit programmiert werden. Dies geschieht jetzt jedesmal wenn ein Sketch geflasht wird.
-Das Flashen eines Bootloaders ist optional, aber ich empfehle es weil man dann zum Flashen von Sketchen keinen Programmer mehr braucht.
-1. Programmer an den UPDI Pin des Boards anschliessen
-2. Programmer im Menüpunkt `Tools->Programmer` auswählen.
-3. COM Port des Programmers auswählen `Tools->Port`
-4. Klick auf `Tools->Burn Bootloader`
-
-Dieser Vorgang wird im Kapitel Firmware Kompilieren und Flashen noch genauer beschrieben.
-
 ### Empfänger (Gateway)
 Der Empfänger oder besser "Gateway" wird für ein Board mit 16 MHz Taktfrequenz kompiliert. Hierzu in der Arduino IDE das Board `TiNo2 receiver` in der Board Gruppe `TiNo2-megaavr` auswählen. Dies ist die Standardvariante, die einen Bootloader voraussetzt. Um einen Sketch ohne vorhandenen Bootloader zu programmieren, wählt man das Board `TiNo2 (ATmega4808)` aus. Damit bekommt man im Board Menü mehrere Parameter zur Auswahl, darunter "Bootloader Yes / No".
 
@@ -148,37 +138,37 @@ Die Onewire Bibliothek ist derzeit nicht mit den modernen AVR's kompatibel, dahe
 Die gelisteten Bibliotheken sind nicht mit im TiNo Package enthalten. Der Gedanke dahinter ist dass man die Bibliotheken ja auch für was anderes als TiNo verwenden kann.
 
 ## Firmware Kompilieren und Flashen
-Dazu braucht man, zumindest kurzfristig, einen Programmer mit [ISP Adapter](https://www.arduino.cc/en/Tutorial/ArduinoISP). 
-Zum Flashen der Boards gibt es zwei Konzepte. In beiden Fällen braucht man einen Programmer mit [ISP Adapter](https://www.arduino.cc/en/Tutorial/ArduinoISP).
-Diesen kann man sich leicht mit einem Arduino UNO oder einem Arduino Nano selbst herstellen. Die Alternativen sind:
-1. Einmalig mit dem ISP Programmer auf das Board einen Bootloader flashen. Der eigentliche Sketch wird dann über das serielle Interface des Boards geladen. Vorteil: Während der Entwicklungsphase kann man mit dem selben Interface flashen und testen, ohne das Interface wechseln zu müssen.
-2. Den Sketch direkt ohne Bootloader mit einem ISP Adapter flashen. Vorteil: In der Produktionsphase können Nodes in einem einzigen Arbeitsschritt geflasht werden. Da kein Bootloader vorhanden ist, hat man auch mehr Flash Speicher zur Verfügung.
+Dazu braucht man, zumindest kurzfristig, einen UPDI Programmer.
+Zum Flashen von Sketchen gibt es zwei Konzepte. Im ersten Fall kopiert der Programmer den kompilierten Sketch in das Flash des TiNo2. D.h wann immer man einen neuen Sketch Flashen will, muss man den programmer zur Hand haben.
 
-### mit FTDI und USB-Seriell Adapter
+Im zweiten Fall kopiert man einmal einen Bootloader in das Flash. Dieses Programm schaut nach dem Reset des Mikrokontrollers ob ein neuer Sketch geladen werden soll. Ist das der Fall, wird der neue Programm Code per UART empfangen und ins Flash kopiert, ansonsten wird der vorhandene Sketch ausgeführt.
+
+Anders als bei seinem Vorgänger brauchen beim TiNo2 keine "Fuses" explizit programmiert zu werden. Dies geschieht jetzt jedesmal wenn ein Sketch geflasht wird.
+Das Flashen eines Bootloaders ist optional, aber ich empfehle es weil man dann zum Flashen von Sketchen keinen Programmer mehr braucht.
+
+Wer TiNo's selber herstellen will, braucht also auf jeden Fall einen UPDI Programmer wie z.B. den [ATMEL ICE](https://www.microchip.com/en-us/development-tool/atatmel-ice). Dies ist ein hochpreisiger Universal Atmel/Microchip Programmer mit dem man auch Debuggen kann. Wenn es nur ums Flashen geht gibt es glücklicherweise den [serialUPDI Programmer](https://github.com/SpenceKonde/AVR-Guidance/blob/master/UPDI/jtag2updi.md), den man sich kinderleicht für < 2 EUR selbst herstellen kann.
+
+Die von mir gelieferten TiNo2 haben alle bereits einen Bootloader, d,h. ein Programmer wird für diese TiNos nicht benoetigt.
+
+### Flashen mit FTDI und USB-Seriell Adapter
 Einmaliger Vorgang, wenn man das Board zum ersten mal startet:
-- Wenn man einen Arduino (z.B.UNO) als Programmer benutzt: Bei `Tools->Programmer` "Arduino as ISP" auswählen (nicht "ArduinoISP"!)
+- Programmer an den UPDI Pin des Boards anschliessen.
+- Wenn man einen serialUPDI als Programmer benutzt: Bei `Tools->Programmer` "serialUPDI (230400 baud)" auswählen.
 - Ansonsten den Programmer seiner Wahl auswählen
 - COM Port des Programmers einstellen unter `Tools->Port`
-- Setup auswählen: "bootloader", je nach Anwendung ist das 'Sensor' oder 'Gateway'. 
+- Setup je nach Anwendung auswählen, "Sender" oder "Receiver". Die Option ohne Bootloader wählen.
 - `Tools->Burn Bootloader` klicken. Jetzt wird das Board mit den zuvor gewählten Parametern konfiguriert und der Bootloader geflasht.
 
 Normales Flashen:
-- COM Port des seriellen Interfaces auswählen: Tools -> Port:
-- in der IDE Sketch -> Upload klicken. Jetzt wirdder Sketch kompiliert und geflasht.
+- COM Port des seriellen Interfaces auswählen: `Tools -> Port`
+- in der IDE `Sketch -> Upload` klicken. Jetzt wird der Sketch kompiliert und geflasht.
 
 ### Flashen mit ISP Adapter und Programmer
-Einmaliger Vorgang, wenn man das Board zum ersten mal startet:
-- Setup je nach Anwendung auswählen, "Sensor" oder "Gateway". Die Option ohne Bootloader wählen.
+- Programmer an den UPDI Pin des Boards anschliessen.
+- Setup je nach Anwendung auswählen, "Sender" oder "Receiver". Die Option ohne Bootloader wählen.
 - den Programmer seiner Wahl auswählen
 - COM Port des Programmers einstellen unter `Tools->Port`
-- `Tools->Burn Bootloader` klicken. 
-
-Normales Flashen:
-- Wenn man einen Arduino (z.B.UNO) als Programmer benutzt: Bei `Tools->Programmer` "Arduino as ISP" auswählen (nicht "ArduinoISP"!)
-- Ansonsten den Programmer seiner Wahl auswählen
-- COM Port einstellen unter `Tools->Port`
-- In der Arduino IDE `sketch->Upload using Programmer` klicken. Jetzt kompiliert der Sketch, eventuell mit Warnungen (die man aber ignorieren kann) und lädt den binären Code auf das Board hoch. 
-
+- In der Arduino IDE `sketch->Upload using Programmer` klicken. Jetzt kompiliert der Sketch, eventuell mit Warnungen (die man aber ignorieren kann) und lädt den binären Code auf das Board hoch.
   
 ## Nodes Konfigurieren
 Nach dem Flashen sind die Nodes und die Gateways noch nicht betriebsbereit (leider, wird verbessert). Das EEPROM muss zuerst mit sinnvollen Daten gefüllt, "kalibriert" werden. 
