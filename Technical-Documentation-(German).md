@@ -293,17 +293,20 @@ ONEWIREPOWERPIN|0-25| VCC Pin des DS18B20
 ONEWIREDATAPIN|0-25| DATA Pin des DS18B20
 I2CPOWERPIN | 0- 25 | normalerweise 25. Pin der für die VCC der I2C Komponenten verwendet wird
 PCI0PIN | 0 -25, -1 | Pin der für den Interrupt PCI0 benutzt wird. -1 = PCI0 inaktiv
-PCI0TRIGGER | 0b0000xxxx | Triggerart des Interrupts. Wird unten erklärt
-PCI0CONFIG.MODE=2
+PCI0CONFIG.TRIGGER | 2,3,4 | Triggerart des Interrupts. Wird unten erklärt
+PCI0CONFIG.MODE|0,2|Pin Modus. 0=INPUT 2=INPUT_PULLUP| 
 PCI0GATEWAYID|0-255| Gateway zu dem die Nachricht bei Ausloesen des Interrupts gesendet wird (normalerweise GATEWAYID)
 PCI1PIN | 0 -25, -1 | ein nicht benutzter externer Interrupt wird mit einem Wert < 0 angezeigt. Dieser Pin wird mit dem Bewegungsmelder geteilt. -1 = PCI1 inaktiv
 PCI1GATEWAYID|0-255| Gateway zu dem die Nachricht bei Ausloesen des Interrupts gesendet wird (normalerweise GATEWAYID)
-PCI1TRIGGER |  0b0000xxxx|
+PCI1CONFIG.TRIGGER |2,3,4|
+PCI1CONFIG.MODE|0,2|0=INPUT 2=INPUT_PULLUP
 PCI2PIN | 0 -25, -1 | -1 = PCI2 inaktiv
-PCI2TRIGGER|  0b0000xxxx|
+PCI2CONFIG.TRIGGER|2,3,4|
+PCI2CONFIG.MODE|0,2|
 PCI2GATEWAYID|0-255| Gateway zu dem die Nachricht bei Ausloesen des Interrupts gesendet wird (normalerweise GATEWAYID)
 PCI3PIN| 0 -25, -1 | -1 = PCI3 inaktiv
-PCI3TRIGGER|  0b0000xxxx|
+PCI3CONFIG.TRIGGER|2,3,4|
+PCI3CONFIG.MODE|0,2|0=INPUT 2=INPUT_PULLUP
 PCI3GATEWAYID|0-255| Gateway zu dem die Nachricht bei Ausloesen des Interrupts gesendet wird (normalerweise GATEWAYID)
 USE_CRYSTAL_RTC | 0 oder 1 | 0 = interner ULPO , 1= externer Quarz wird benutzt im Ruhemodus
 ENCRYPTION_ENABLE | 0 oder 1 | legt fest ob das Telegramm verschlüsselt werden soll
