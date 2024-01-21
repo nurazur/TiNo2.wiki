@@ -3,7 +3,7 @@
 - [Das Konzept](#das-konzept)
 - [Wie Funktionierts?](#wie-funktionierts)
 - [IDE Einrichten](#ide-einrichten)
-- [Firmware Kompilieren und Flashen](#software-kompilieren-und-flashen)
+- [Firmware Kompilieren und Flashen](#firmware-kompilieren-und-flashen)
 - [Nodes Konfigurieren](#nodes-konfigurieren)
 - [Nachbau](#nachbau)
 - [Elektronik](#elektronik)
