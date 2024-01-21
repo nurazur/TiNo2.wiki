@@ -87,11 +87,11 @@ Die TiNo Boards sind so einfach wie möglich aufgebaut:
 
 ### Manuelle Installation der MegacoreX Bibliothek (alternativ)
 * Öffne die Seite von[MegacoreX](https://github.com/MCUdude/MegaCoreX)
-* Lade die Bibliothek herunter, klicke **Code - >  Download-ZIP**. 
-* Extrahiere die Datei in einem Ordner. 
-* in dem Ordner wo sonst die Sketches stehen, generieren den Ordner **hardware**, wenn er nicht bereits existiert. 
-* Bewege die zuvor extrahierte Bibliothek in den Ordner **hardware** Click on the "Download ZIP" button. 
-* Öffne die Arduino IDE. Im Boards Menü taucht jetzt eine neue Kathegorie "MegacoreX" auf. 
+* Lade die Bibliothek herunter, klicke **Code - >  Download-ZIP**.
+* Extrahiere die Datei in einem Ordner.
+* in dem Ordner wo sonst die Sketches stehen, generieren den Ordner **hardware**, wenn er nicht bereits existiert.
+* Bewege die zuvor extrahierte Bibliothek in den Ordner **hardware** Click on the "Download ZIP" button.
+* Öffne die Arduino IDE. Im Boards Menü taucht jetzt eine neue Kathegorie "MegacoreX" auf.
 
 ### Installation des TiNo2 Pakets
 * Arduino IDE starten.
@@ -101,39 +101,49 @@ Die TiNo Boards sind so einfach wie möglich aufgebaut:
     https://raw.githubusercontent.com/nurazur/TiNo2/master/package_nurazur_TiNo2_index.json
     ```
 * URL Einträge mit einem Komma ( **,** ) trennen
-* Boards Manager öffnen: Auf **Tools > Board > Boards Manager...** Klicken.
+* Boards Manager öffnen: Auf `Tools->Board->Boards Manager...` Klicken.
 * Jetzt werden die vorhandenen Platformen heruntergeladen. Warte bis der Vorgang beendet ist.
 * Suche den Eintrag **nurazur TiNo2 Boards** und klicke drauf.
 * Klick **Install**. Dies installiert die Bibliotheken die zum Betrieb des Funkprotokolls gebraucht werden.
 * Nachdem der Installationsvorgang beendet ist, schliesse das **Boards Manager** Fenster.
 
 ### Bootloader flashen (einmaliger Vorgang)
-Anders als bei seinem Vorgänger brauchen beim TiNo2 keine "Fuses" explizit programmiert werden. Dies geschieht jetzt jedesmal wenn ein Sketch geflasht wird. 
-Das Flashen eines Bootloaders ist optional, aber ich empfehle es weil man dann zum Flashen von Sketchen keinen Programmer mehr braucht. 
+Anders als bei seinem Vorgänger brauchen beim TiNo2 keine "Fuses" explizit programmiert werden. Dies geschieht jetzt jedesmal wenn ein Sketch geflasht wird.
+Das Flashen eines Bootloaders ist optional, aber ich empfehle es weil man dann zum Flashen von Sketchen keinen Programmer mehr braucht.
 1. Programmer an den UPDI Pin des Boards anschliessen
-2. Programmer im Menüpunkt "Programmer" auswählen. 
+2. Programmer im Menüpunkt `Tools->Programmer` auswählen.
 3. COM Port des Programmers auswählen `Tools->Port`
 4. Klick auf `Tools->Burn Bootloader`
-Dieser Vorgang wird im Kapitel Firmware Kompilieren und Flashen genauer beschrieben.
+
+Dieser Vorgang wird im Kapitel Firmware Kompilieren und Flashen noch genauer beschrieben.
 
 ### Empfänger (Gateway)
-Der Empfänger oder besser "Gateway" wird für ein Board mit 16 MHz Taktfrequenz kompiliert. Hierzu in der Arduino IDE das Board "TiNo2 receiver" in der Board Gruppe "TiNo2-megaavr" auswählen. Dies ist die Standardvariante, die einen Bootloader voraussetzt. Um einen Sketch ohne vorhandenen Bootloader zu programmieren, wählt man das Board "TiNo2 (ATmega4808)" aus. Damit bekommt man im Board Menü mehrere Parameter zur Auswahl, darunter "Bootloader Yes / No". 
+Der Empfänger oder besser "Gateway" wird für ein Board mit 16 MHz Taktfrequenz kompiliert. Hierzu in der Arduino IDE das Board `TiNo2 receiver` in der Board Gruppe `TiNo2-megaavr` auswählen. Dies ist die Standardvariante, die einen Bootloader voraussetzt. Um einen Sketch ohne vorhandenen Bootloader zu programmieren, wählt man das Board `TiNo2 (ATmega4808)` aus. Damit bekommt man im Board Menü mehrere Parameter zur Auswahl, darunter "Bootloader Yes / No".
 
- 
+Für spezielle Konfigurationen kann man auch das Board `MegacoreX->4808` auswählen. Damit kann man einige zusätzliche Einstellungen vornehmen, die aber für den TiNo entweder irrelevant oder kontraproduktiv sind. Hier ist also Vorsicht geboten.
 
 Alternativ kann man, wenn man ein Poweruser ist, das Tool *avrdude* einrichten und direkt von der Kommandozeile aus verwenden. Dies hat eine Reihe von Vorteilen, da man damit einfach die Fuses abfragen kann, das EEPROM löschen/flashen oder auch fertig kompilierte .hex Dateien direkt auf das Board flashen kann ohne mühsam durch die Arduino IDE klicken zu müssen.
-### Sender 
-Der Sender oder besser "Node" (Knoten in einem Netzwerk) wird für ein Board mit 1 MHz Takt kompiliert. Die "Fuses" müssen dementsprechend programmiert werden. Der Vorgang ist mit dem beim Empfänger identisch.
- 
-### Weitere Bibliotheken Installieren  
-Folgende Bibliotheken braucht man zusätzlich zur Installation des TiNo Boards:
-- *SoftwareWire*        (für I2C Bus Sensoren) ACHTUNG: Version 1.4.1 verwenden, neuere Versionen sind NICHT kompatibel.
-- *HTU21D_SoftwareWire* (für den HTU21D Sensor Sketch)
-- *SHT3x_SoftwareWire*  (für den SHT3x Sketch)
-- *PinChangeInterrupt*  (Interrupts werden standardmässig unterstützt)
-- *Lowpower*            (wenn man einen externen Uhrenquarz benutzt)
 
-Diese Bibliotheken sind nicht mit im TiNo Package enthalten (derzeit). *HTU21D_SoftwareWire* und *SHT3x_SoftwareWire* sind im TiNo Github Repository, müssen aber von Hand in das library Verzeichnis übertragen werden. Der Gedanke dahinter ist dass man die Bibliotheken ja auch für was anderes als TiNo verwenden kann.
+### Sender
+Der Sender oder besser "Node" (Knoten in einem Netzwerk) wird für ein Board mit 1 MHz oder 4 MHz Takt kompiliert. Hierzu in der Arduino IDE das Board `TiNo2 Sender Standard Config` in der Board Gruppe `TiNo2-megaavr` auswählen.  Damit bekommt man im Board Menü mehrere Parameter zur Auswahl, darunter "Clock internal 1MHz / internal 4MHz" und "Bootloader Yes / No".
+
+### Weitere Bibliotheken Installieren
+Folgende Bibliotheken braucht man zusätzlich **obligatorisch** zur Installation des TiNo Boards:
+
+- HTU21D : [https://github.com/enjoyneering/HTU21D](https://github.com/enjoyneering/HTU21D)
+- BME280 : [https://www.github.com/finitespace/BME280](https://www.github.com/finitespace/BME280)
+- MAX31865 : [https://github.com/olewolf/arduino-max31865](https://github.com/olewolf/arduino-max31865)
+- SHT3x, SHTC3, SHT4x : [https://github.com/Sensirion/arduino-sht](https://github.com/Sensirion/arduino-sht)
+
+**optionale** Bibliotheken, bei Bedarf:
+- DS18B20 :
+ - Onewire Fork [https://github.com/nurazur/OneWire](https://github.com/nurazur/OneWire)
+  - Dallas temperature [https://github.com/milesburton/Arduino-Temperature-Control-Library](https://github.com/milesburton/Arduino-Temperature-Control-Library)
+
+Die Onewire Bibliothek ist derzeit nicht mit den modernen AVR's kompatibel, daher musste ich eine Kopie mit der Korrektur auf meinen Github Bereich legen.
+
+
+Die gelisteten Bibliotheken sind nicht mit im TiNo Package enthalten. Der Gedanke dahinter ist dass man die Bibliotheken ja auch für was anderes als TiNo verwenden kann.
 
 ## Firmware Kompilieren und Flashen
 Dazu braucht man, zumindest kurzfristig, einen Programmer mit [ISP Adapter](https://www.arduino.cc/en/Tutorial/ArduinoISP). 
