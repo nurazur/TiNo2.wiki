@@ -202,7 +202,6 @@ Nachdem das Tool "Pass OK" meldet, kann man mit dem Konfigurieren beginnen.
 Folgende Syntax wird von dem Tool verstanden:
 `help` listet die Optionen auf:
 
-
 | Kommando | Beschreibung  |                                                                  
 |:-------|:--------------|
 |`exit` | terminate program
@@ -213,12 +212,16 @@ Folgende Syntax wird von dem Tool verstanden:
 |`fe` | receive 10 packets from external source, calculate mean and store in EEPROM
 |`g` or `get` | store eeprom content to file. Syntax: `g(et),<filename>`
 |`ls`| Liste die  EEPROM Konfigurationsdaten.
-|`m` |          Measure VCC with calibrated values
-|`quit` | terminate program
+|`la`| Liste die Definitionen der Aktionen die der Node ausführen soll
+|`m` | Messung der VCC mit Kalibrierung
+|`quit` | beende tino2cal
 |`read`  or `r` | read from EEPROM. Syntax: `r(ead),<addr>`
 |`ri`| read 16 bit integer from EEPROM. Syntax: `ri(ead),<addr>`
 |`rf`| read float from EEPROM. Syntax: `ri(ead),<addr>`
 |`s` | request checksum update and store in EEPROM.
+|`t` | send a test RF packet
+|`to`| start sending radio OOK signal
+|`ts`| put radio into sleep mode
 |`vddcal` | calibrate VCC measurement. Syntax: `v(ddcal),<VCC at device in mV>`
 |`write` or `w` |  write value to to EEPROM.  Syntax: `w(rite),<addr>,<value>`
 |`wf` | write float value to EEPROM. Syntax: `wf,<addr>,<value>`
@@ -226,10 +229,9 @@ Folgende Syntax wird von dem Tool verstanden:
 |`wu` | write unsigned int value to EEPROM. Syntax: `wu,<addr>,<value>`
 |`x` | exit calibration mode and continue with loop()
 
-Das Tool ist ursprünglich interaktiv, d.h. man greift "manuell" auf das EEPROM zu und kann es so konfigurieren. Allerdings ist das nur bis zu einem bestimmten Grad praktisch, z.B. wenn man nur mal schnell eine ID ändern will, oder wenn man nur die Integrität des EEPROMs feststellen will. 
-Wenn man mehr machen will/muss, wäre eine automatisierte Version praktisch. Ich arbeite daran. 
-
-Im Moment kann man die wichtigsten Aktionen durch die Kommandozeile auslösen. 
+Das Tool ist ursprünglich interaktiv, d.h. man greift "manuell" auf das EEPROM zu und kann es so konfigurieren. Allerdings ist das nur bis zu einem bestimmten Grad praktisch, z.B. wenn man nur mal schnell eine ID ändern will, oder wenn man nur die Integrität des EEPROMs feststellen will.
+Um den Konfigurierungsprozess zu vereinfachen, kann man die Parameter in eine Textdatei schreiben, dort editieren und dann per `cp`-Befehl in das EEPROM hochladen.
+Man kann die wichtigsten Aktionen auch durch die Kommandozeile auslösen.
 Unterstützt werden zur Zeit folgende Optionen:
 
 | Option | Beschreibung  |                                                                  
@@ -244,17 +246,17 @@ Unterstützt werden zur Zeit folgende Optionen:
 
 eine Kommandozeile sieht dann beispielsweise so aus:
 
-`python eepromer_win_v007.py COM8 38400 -pwd -cp,receive_eeprom.cfg -ls -cs -x -q`
+`python tino2cal_v02.py COM8 57600 -pwd -cp,sensor_eeprom.cfg -ls -cs -x -q`
 
-In diesem Fall verbindet sich das Eepromer Tool mit dem TiNo Board auf COM8, 38400 Baud und arbeitet dann die Liste der Optionen in der Reihenfolge ab, also:
-1. `-pwd` sendet das im Programm hinterlegte Passwort an da TiNo Board
-2. `-cp,receive_eeprom.cfg` kopiert den Inhalt der Datei `receive_eeprom.cfg` vom PC auf das TiNo Board
-2. `-ls` listet den Inhalt des EEPROMs.
-3. `-cs` liest die Prüfsumme und prüft sie.
-4. `-x` verlässt den Kalibriermodus
-5. `-q` beendet das Tool
+In diesem Fall verbindet sich tino2cal mit dem TiNo2 Board auf COM8, 57600 Baud und arbeitet dann die Liste der Optionen in der Reihenfolge ab, also:
+1. `-pwd` sendet das im Programm hinterlegte Passwort an das TiNo2 Board
+2. `-cp,sensor_eeprom.cfg` kopiert den Inhalt der Datei `sensor_eeprom.cfg` vom PC auf das TiNo Board
+3. `-ls` listet den Inhalt des EEPROMs.
+4. `-cs` liest die Prüfsumme und prüft sie.
+5. `-x` verlässt den Kalibriermodus
+6. `-q` beendet das tino2cal
 
-Es gibt zwei Versionen, eine für Windows und eine für den Raspberry Pi.
+tino2cal funktioniert sowohl auf Windows (Python muss installiert sein), als auch auf dem Raspberry Pi (Linux).
 
 
 ### EEPROM Speicher erklärt:
@@ -268,43 +270,59 @@ GATEWAYID | 0-255 | Das Ziel (Gateway) zu dem Nachrichten gesendet werden
 VCCatCAL | typ. 3300 mV | Wert der Versorgungsspannung in mV zum Zeitpunkt der Kalibrierung
 VCCADC_CAL | typ. 350 | der ADC Wert der bei Anliegen von VCCatCAL kalibriert wurde
 SENDDELAY | 0 - 65535 | Zeit in Sekunden/8 die zwischen zwei Messungen vergehen soll (Maximal 145 Stunden, ca 6 Tage). Bei einem Wert von 0 wird der RTC timer deaktiviert. **)
-FREQBAND | 43, 86 | 43 für das 433MHz Band, 86 für das 868MHz Band
-FREQ_CENTER | z.B. 865.000 | die genaue Mittenfrequenz des Senders (muss für das gesamte Netzwerk identisch sein)
+SENSORCONFIG| 0-255| Sensor Konfigurierung
+SENSORCONFIG.HTU21D| 0 oder 1| HTU21D Sensor 0=inaktiv 1=aktiviert
+SENSORCONFIG.DS18B20| 0 oder 1|DS18B20 Sensor 0=inaktiv 1=aktiviert
+SENSORCONFIG.BME280| 0 oder 1|BME280 Sensor 0=inaktiv 1=aktiviert
+SENSORCONFIG.SHT3X| 0 oder 1|SHT3X Sensor 0=inaktiv 1=aktiviert
+SENSORCONFIG.MAX31865| 0 oder 1|MAX31865 Sensor 0=inaktiv 1=aktiviert
+SENSORCONFIG.BRIGHTNESS| 0 oder 1| LDR Sensor 0=inaktiv 1=aktiviert
+SENSORCONFIG.SHTC3| 0 oder 1|SHTC3 Sensor 0=inaktiv 1=aktiviert
+SENSORCONFIG.SHT4X| 0 oder 1|SHT4X Sensor 0=inaktiv 1=aktiviert
+FREQ_CENTER | z.B. 866.000 | die genaue Mittenfrequenz des Senders (muss für das gesamte Netzwerk identisch sein)
 TXPOWER | 0-31 | 31 = maximale Sendeleistung, 0 = minimale Sendeleistung in 1dB Schritten
 REQUESTACK | 0 oder 1 | legt fest ob ein empfangenes Telegramm quittiert werden soll (1) oder nicht (0)
-LEDCOUNT | 0 - 255 | legt fest ob ein gesendetes Telegramm von einem kurzen Blinken der LED begleitet wird und wie oft ***)
-LEDPIN | 0, 8 | Pin an dem die LED hängt (beim TiNo Pin D8). Bei einem Wert von Null wird die LED gar nicht verwendet und ist frei für einen Interrupt verwendbar
-RXPIN | 0 | ohne Bedeutung, es wird das Modul *Serial* verwendet.
-TXPIN | 1 | ohne Bedeutung. 
-SDAPIN | 0 - 21 | normalerweise 18 (A4)  Pin der für den SDA des I2C Busses verwendet wird
-SCLPIN= | 0 - 21 | normalerweise 19 (A5) Pin der für den SCL des I2C Busses verwendet wird
-I2CPOWERPIN | 0- 21 | normalerweise 9 (D9). Pin der für die VCC der I2C Komponenten verwendet wird
-PCI0PIN | 0 -21, 128 | normalerweise 3 - 9, Pin der für den Interrupt PCI0 benutzt wird
+LEDCOUNT | 0 - 255 | legt fest ob ein gesendetes Telegramm von einem kurzen Blinken der LED begleitet wird und wie oft * **)
+LEDPIN | 0, 19 | Pin an dem die LED hängt (beim TiNo2 Pin 19). Bei einem Wert von Null wird die LED gar nicht verwendet.
+PIRDATAPIN|-1 -25| DATA Pin des Bewegungsmelders. -1 = PIR inaktiv
+PIRDEADTIME| Totzeit des Bewegungsmelders nach dem Auslösen in Sekunden/8
+RXPIN | 0 | ohne Bedeutung.
+RTDPOWERPIN|0-25| VCC Pin des MAX31865 (PT100)
+RTDCSPIN|0-25| Chip Select Pin des MAX31865 (PT100)
+ONEWIREPOWERPIN|0-25| VCC Pin des DS18B20
+ONEWIREDATAPIN|0-25| DATA Pin des DS18B20
+I2CPOWERPIN | 0- 25 | normalerweise 25. Pin der für die VCC der I2C Komponenten verwendet wird
+PCI0PIN | 0 -25, -1 | Pin der für den Interrupt PCI0 benutzt wird. -1 = PCI0 inaktiv
 PCI0TRIGGER | 0b0000xxxx | Triggerart des Interrupts. Wird unten erklärt
-PCI1PIN | 0 -21, 128 | ein nicht benutzter externer Interrupt wird mit dem Wert 128 angezeigt
-PCI1TRIGGER |  0b0000xxxx| 
-PCI2PIN | 0 -21, 128 | 
-PCI2TRIGGER|  0b0000xxxx| 
-PCI3PIN| 0 -21, 128 | 
-PCI3TRIGGER|  0b0000xxxx| 
-USE_CRYSTAL_RTC | auto | **nicht editieren!** wird vom Sketch eingetragen
+PCI0CONFIG.MODE=2
+PCI0GATEWAYID|0-255| Gateway zu dem die Nachricht bei Ausloesen des Interrupts gesendet wird (normalerweise GATEWAYID)
+PCI1PIN | 0 -25, -1 | ein nicht benutzter externer Interrupt wird mit einem Wert < 0 angezeigt. Dieser Pin wird mit dem Bewegungsmelder geteilt. -1 = PCI1 inaktiv
+PCI1GATEWAYID|0-255| Gateway zu dem die Nachricht bei Ausloesen des Interrupts gesendet wird (normalerweise GATEWAYID)
+PCI1TRIGGER |  0b0000xxxx|
+PCI2PIN | 0 -25, -1 | -1 = PCI2 inaktiv
+PCI2TRIGGER|  0b0000xxxx|
+PCI2GATEWAYID|0-255| Gateway zu dem die Nachricht bei Ausloesen des Interrupts gesendet wird (normalerweise GATEWAYID)
+PCI3PIN| 0 -25, -1 | -1 = PCI3 inaktiv
+PCI3TRIGGER|  0b0000xxxx|
+PCI3GATEWAYID|0-255| Gateway zu dem die Nachricht bei Ausloesen des Interrupts gesendet wird (normalerweise GATEWAYID)
+USE_CRYSTAL_RTC | 0 oder 1 | 0 = interner ULPO , 1= externer Quarz wird benutzt im Ruhemodus
 ENCRYPTION_ENABLE | 0 oder 1 | legt fest ob das Telegramm verschlüsselt werden soll
-FEC_ENABLE | 0 oder 1 | legt fest ob Forward Error Correction eingesetzt werden soll 
-INTERLEAVER_ENABLE | 0 oder 1 | legt fest ob ein Interleaver zum Einsatz kommt. 
+FEC_ENABLE | 0 oder 1 | legt fest ob Forward Error Correction eingesetzt werden soll
+INTERLEAVER_ENABLE | 0 oder 1 | legt fest ob ein Interleaver zum Einsatz kommt.
 EEPROM_VERSION_NUMBER | auto | **nicht editieren!** wird vom Sketch eingetragen
 SOFTWAREVERSION_NUMBER| auto | **nicht editieren!** wird vom Sketch eingetragen
 TXGAUSS_SHAPING | 0,1,2,3 | normalerweise 0. Legt fest ob und mit welchem BT Gauss Shaping vorgenommen wird (fortgeschritten)
-SERIAL_ENABLE | 0 oder 1 | normal 1. legt fest ob standardmässig der Serielle Port aktiviert sein soll 
-IS_RFM69HW | 0 oder 1 | 0 : es handelt sich um einen RFM69CW. 1: eshandelt sich um einen RFM69**H**CW
+SERIAL_ENABLE | 0 oder 1 | normal 1. legt fest ob standardmässig der Serielle Port aktiviert sein soll
+IS_RFM69HW | 1 | 0 : es handelt sich um einen RFM69CW. 1: es handelt sich um einen RFM69**H**CW. Bei TiNo2 immer 1
 PABOOST | 0, 1, 2, 3| normalerweise 0. nur für RFM69HCW: legt die High-Power Parameter fest (fortgeschritten)
 FDEV_STEPS | +/- | Frequenzkorrektur bei Raumtemperatur (einfache Kalibrierung des 32 MHz Quarzes des RFM)
 CHECKSUM | auto | wird beim Konfigurieren berechnet und dann eingetragen (Option 's')
 
 *) 210 ist um mit dem RFM12B Modul kompatibel zu sein. Wert kann bei diesem Modul nicht geändert werden.  
 
-**) Wird SENDELAY=0 gesetzt, wird der Timer deaktiviert und  der Sleep Modus des Prozessors aktiviert. Dieser wacht jetzt nur noch bei externen Interrupts ("PCI") auf. 
+**) Wird SENDELAY=0 gesetzt, wird der Timer deaktiviert und  der Sleep Modus des Prozessors aktiviert. Dieser wacht jetzt nur noch bei externen Interrupts ("PCI") auf.
 
-***) Da die LED eigentlich nicht gebraucht wird und nur zum Test einer einwandfreien Funktion dient, kann eingestellt werden ob die LED beim Versenden eines Telegramms aufleuchten soll. Eine Zahl > 0 stellt ein bei wie vielen Telegrammen nach dem Start die LED noch blinken soll. Normalerweise auf 1 gesetzt. 
+* **) Da die LED eigentlich nicht gebraucht wird und nur zum Test einer einwandfreien Funktion dient, kann eingestellt werden ob die LED beim Versenden eines Telegramms aufleuchten soll. Eine Zahl > 0 stellt ein bei wie vielen Telegrammen nach dem Start die LED noch blinken soll. Normalerweise auf 1 gesetzt.
 
 PCI Trigger Byte Bitbelegung:
 
