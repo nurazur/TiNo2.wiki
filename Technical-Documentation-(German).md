@@ -139,7 +139,7 @@ Die gelisteten Bibliotheken sind nicht mit im TiNo Package enthalten. Der Gedank
 
 ## Firmware Kompilieren und Flashen
 Dazu braucht man, zumindest kurzfristig, einen UPDI Programmer.
-Zum Flashen von Sketchen gibt es zwei Konzepte. Im ersten Fall kopiert der Programmer den kompilierten Sketch in das Flash des TiNo2. D.h wann immer man einen neuen Sketch Flashen will, muss man den programmer zur Hand haben.
+Zum Flashen von Sketchen gibt es zwei Konzepte. Im ersten Fall kopiert der Programmer den kompilierten Sketch in das Flash des TiNo2. D.h wann immer man einen neuen Sketch Flashen will, muss man den Programmer zur Hand haben.
 
 Im zweiten Fall kopiert man einmal einen Bootloader in das Flash. Dieses Programm schaut nach dem Reset des Mikrokontrollers ob ein neuer Sketch geladen werden soll. Ist das der Fall, wird der neue Programm Code per UART empfangen und ins Flash kopiert, ansonsten wird der vorhandene Sketch ausgeführt.
 
@@ -169,35 +169,39 @@ Normales Flashen:
 - den Programmer seiner Wahl auswählen
 - COM Port des Programmers einstellen unter `Tools->Port`
 - In der Arduino IDE `sketch->Upload using Programmer` klicken. Jetzt kompiliert der Sketch, eventuell mit Warnungen (die man aber ignorieren kann) und lädt den binären Code auf das Board hoch.
-  
+ 
+***
+ 
 ## Nodes Konfigurieren
-Nach dem Flashen sind die Nodes und die Gateways noch nicht betriebsbereit (leider, wird verbessert). Das EEPROM muss zuerst mit sinnvollen Daten gefüllt, "kalibriert" werden. 
-### EEPROMer Python tool
-nach dem Start eines TiNos liest das TiNo Board das EEPROM. Da die Daten verschlüsselt sind, werden sie zunächst entschlüsselt und die Prüfsumme gebildet. 
+Nach dem Flashen sind die Nodes und die Gateways noch nicht betriebsbereit (leider). Das EEPROM muss zuerst mit sinnvollen Daten gefüllt, "kalibriert" werden.
+###  Python tool `tino2cal.py`
+nach dem Start eines TiNos liest der Mikrocontroller das EEPROM. Da die Daten verschlüsselt sind, werden sie zunächst entschlüsselt und die Prüfsumme gebildet.
 
 Wenn die Prüfsumme mit der aus dem EEPROM gelesenen übereinstimmt:
-- über den seriellen Port wird der String "CAL?" gesendet. Wenn innerhalb von 250ms ein 'y' zurückkommt, geht der TiNo in den Kalibriermodus. 
+- über den seriellen Port wird der String "CAL?" zum PC gesendet. Wenn innerhalb von 250ms ein 'y' zurückkommt, geht der TiNo in den Kalibriermodus.
 Kommt keine Antwort, sendet der TiNo, nur als Debugnachricht, ein "timeout". Also nicht wundern über das Timeout, das zeigt an dass alles in Ordnung ist. Man sieht es allerdings nur wenn man das TiNo Board direkt mit einem Terminalprogram (z.B. minicom oder TeraTerm) verbindet.
 
 Wenn die Prüfsumme nicht übereinstimmt:
-- Der TiNo geht direkt inden Kalibriermodus.
+- Der TiNo geht direkt in den Kalibriermodus.
 
-Da serielle Ports von Computer zu Computer verschieden sind gibt es eine Kommandozeilenoption für den Port. Die Baudrate für den Sender TiNo ist 4800 Baud. Für ein Gateway braucht man moeglichst hohe Baudraten; im Moment ist sie auf 38400 Baud festgelegt. Für beide Konfigurationen kann das selbe Eepromer Tool verwendet werden.
-**Wichtige Hinweise:**
-Das EEPROMer Tool ist in Python 2.7 geschrieben aber geht jetzt auch mit Python 3.7. 
-Das EEPROMer Tool tinocal der Version 1 ist in Python 2.7 geschrieben aber läuft unter Python 3 nicht.
-Die Python Tools der Version 1 und Version 2 sind untereinander nicht kompatibel! Firmware der Version 1 muss man mit dem Tool der Version 1 abgleichen, Firmware der Version 2 und später mit dem tool tinocal_v009.py, welches auch Python 3 unterstützt.
+Da serielle Ports von Computer zu Computer verschieden sind gibt es eine Kommandozeilenoption für den Port. Die Baudrate für den Sender-TiNo ist 57600 Baud, für ein Gateway 230400 Baud. Für beide Konfigurationen kann das selbe Konfigurationstool verwendet werden.
 
-Wenn man das EEPROMer Tool startet, öffnet es zunächst den seriellen Port. An einem FTDI Adapter (mit herausgefuehrter DTR Leitung) bewirkt das, dass der angeschlossene TiNo neu startet. Wer keinen Adapter mit DTR Leitung zur Verfügung hat, muss zum Neustart des TiNo die DTR Leitung kurz auf Masse legen und wieder freigeben. Dann wartet das Tool auf das 'CAL?' vom TiNo, und sendet ggf. das 'y' sofort zurück um den Kalibriermodus zu erzwingen. 
-Sobald das Tool meldet dass man im Kalibriermodus ist, muss man das Passwort eingeben. Dies ist mit dem *KEY* Parameter im Source Code identisch. Derselbe KEY wird auch zum Verschlüsseln des HF Pakets benutzt. Das EEPROM ist verschlüsselt, weil sonst ein Dieb einen TiNo ohne weiteres komplett umkonfigurieren könnte und damit wild in der Gegend herumfunken kann (oder noch Schlimmeres anrichten kann), ohne dass er das Passwort kennen müsste. 
+**Wichtiger Hinweis:**
+Das tino2cal Tool ist mit Python 3.7 entwickelt und getestet worden, ist aber noch mit python 2.7 komtatibel.
+
+Die Python Tools der TiNo Version 1 und TiNo2 sind untereinander nicht kompatibel! Firmware der Version 1 muss man mit dem Tool der Version 1 konfigurieren, Firmware der Version 2 und später mit dem tool tino2cal.
+
+Wenn man tino2cal startet, öffnet es zunächst den seriellen Port. An einem FTDI Adapter (mit herausgefuehrter DTR Leitung) bewirkt das, dass der angeschlossene TiNo neu startet. Wer keinen Adapter mit DTR Leitung zur Verfügung hat, muss zum Neustart des TiNo die DTR Leitung kurz auf Masse legen und wieder freigeben. Dann wartet das Tool auf das 'CAL?' vom TiNo, und sendet ggf. das 'y' sofort zurück um den Kalibriermodus zu erzwingen.
+Sobald das Tool meldet dass man im Kalibriermodus ist, muss man das Passwort eingeben. Dies ist mit dem *KEY* Parameter im Source Code identisch. Derselbe KEY wird auch zum Verschlüsseln des HF Pakets benutzt. Das EEPROM ist verschlüsselt, weil sonst ein Dieb einen TiNo ohne weiteres komplett umkonfigurieren könnte und damit wild in der Gegend herumfunken kann (oder noch Schlimmeres anrichten kann), ohne dass er das Passwort kennen müsste.
 
 Passwort eingeben:
-- entweder das im Eepromer Tool hinterlegte Passwort verwenden: `pwd<Enter>` eingeben
-- oder ein anderes Passwort verwenden (muss aber immer mit dem kompilierten Passwort identisch sein): `pw,<Passwort><Enter>` eingeben
+- entweder das in tino2cal hinterlegte Passwort verwenden: `pwd<Enter>` eingeben
+- oder manuell eingeben (muss aber immer mit dem kompilierten Passwort identisch sein): `pw,<Passwort><Enter>` eingeben
 
-Nachdem das Tool "Pass OK" meldet, kann man mit dem Konfigurieren beginnen. 
+Nachdem das Tool "Pass OK" meldet, kann man mit dem Konfigurieren beginnen.
 Folgende Syntax wird von dem Tool verstanden:
 `help` listet die Optionen auf:
+
 
 | Kommando | Beschreibung  |                                                                  
 |:-------|:--------------|
