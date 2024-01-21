@@ -139,6 +139,8 @@ Folgende Bibliotheken braucht man zusätzlich **obligatorisch** zur Installation
 - DS18B20 :
  - Onewire Fork [https://github.com/nurazur/OneWire](https://github.com/nurazur/OneWire)
   - Dallas temperature [https://github.com/milesburton/Arduino-Temperature-Control-Library](https://github.com/milesburton/Arduino-Temperature-Control-Library)
+- MAX31855 : [https://github.com/RobTillaart/MAX31855_RT](https://github.com/RobTillaart/MAX31855_RT)
+- MAX31856 : [https://wiki.cnc.xyz/MAX31856](https://wiki.cnc.xyz/MAX31856)
 
 Die Onewire Bibliothek ist derzeit nicht mit den modernen AVR's kompatibel, daher musste ich eine Kopie mit der Korrektur auf meinen Github Bereich legen.
 
