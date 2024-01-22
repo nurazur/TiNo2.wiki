@@ -67,7 +67,7 @@ Die TiNo Boards sind so einfach wie möglich aufgebaut:
 ![TiNo HP Anschlüsse Unterseite](https://github.com/nurazur/TiNo2/blob/master/Pics/V3C_bottom_labels.jpg)
 ### Softwarearchitektur
 ![TiNo Sensor Software Architektur](https://github.com/nurazur/TiNo/blob/master/sw_flow.jpg)
-[Top]((#beschreibung-des-projekts)
+[Top](#beschreibung-des-projekts)
 ## IDE Einrichten
 1. Installiere MegaCoreX
 2. Installiere TiNo2 Bibliotheken
