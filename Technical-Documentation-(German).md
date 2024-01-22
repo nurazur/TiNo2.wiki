@@ -41,6 +41,7 @@ Ganz einfach: so einfach wie moeglich, nur so kompliziert wie unbedingt noetig. 
 #### Plug&Play Firmware
 Es wird ein Modul im Boards Manager der Arduino IDE bereitgestellt.
 #### Unkomplizierte Hardware
+
 ## Wie Funktionierts?
 Ein TiNo ist ein Sensor der periodisch eine Messung vornimmt und diese per Funksignal an ein Gateway überträgt.  Dieses Gateway besteht normalerweise aus einem als Empfänger konfigurierten TiNo der an einen Raspberry Pi über dessen seriellen Port angeschlossen ist. Das Gateway empfängt die Funksignale, dekodiert sie und wenn die Daten sinnvoll sind werden diese an den Raspberry Pi weitergegeben. Ausserdem quittiert das Gateway die Nachricht auf Aufforderung. Das zwischen Gateway und Raspberry von mir verwendete Protokoll ist einfach, könnte aber im Prinzip jedem beliebigen Standard folgen. 
 TiNos können standardmässig auch auf externe Signale reagieren, z.B Tueröffner Kontakte. 
@@ -66,7 +67,7 @@ Die TiNo Boards sind so einfach wie möglich aufgebaut:
 ![TiNo HP Anschlüsse Unterseite](https://github.com/nurazur/TiNo2/blob/master/Pics/V3C_bottom_labels.jpg)
 ### Softwarearchitektur
 ![TiNo Sensor Software Architektur](https://github.com/nurazur/TiNo/blob/master/sw_flow.jpg)
-
+[Top]((#beschreibung-des-projekts)
 ## IDE Einrichten
 1. Installiere MegaCoreX
 2. Installiere TiNo2 Bibliotheken
