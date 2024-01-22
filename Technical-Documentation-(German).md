@@ -327,28 +327,17 @@ CHECKSUM | auto | wird beim Konfigurieren berechnet und dann eingetragen (Option
 
 * **) Da die LED eigentlich nicht gebraucht wird und nur zum Test einer einwandfreien Funktion dient, kann eingestellt werden ob die LED beim Versenden eines Telegramms aufleuchten soll. Eine Zahl > 0 stellt ein bei wie vielen Telegrammen nach dem Start die LED noch blinken soll. Normalerweise auf 1 gesetzt.
 
-PCI Trigger Byte Bitbelegung:
+#### PCI Trigger Byte Bitbelegung:
 
-PCIxTrigger bits 0 and 1:
+*PCIxCONFIG.TIGGER**
+Konfigurations Register `PCIxCONFIG`setzt sich aus 2 Paramtern zusammen:
+x x x x x x x x
+      | | | | |___ TRIGGER BIT 0 
+      | | | |______TRIGGER BIT 1
+      | | |________TRIGGER BIT 2
+      | |__________MODE BIT 0 
+      |____________MODE BIT 1
 
-| Bitbelegung | Bedeutung |
-|---|---|
-0b0000xx00 | LOW
-0b0000xx01 | CHANGE
-0b0000xx10 | FALLING (Normaleinstellung)
-0b0000xx11 | RISING
-            
-PCIxTrigger bits 2 and 3:
-
-| Bitbelegung | Bedeutung |
-|---|---|
-0b000000xx | INPUT
-0b000001xx | OUTPUT
-0b000010xx | INPUT_PULLUP  (Normaleinstellung)
-
-Beispiel:
-0b00001010 = 0x0A - 10 (Dec) = INPUT_PULLUP und FALLING
-Dies ist die Normaleinstellung. Der interne Pullup ist Teil der Entprellschaltung mit einem externen Widerstand und einem Kondensator.
 
 ---> Bild mit Entprellungsschaltung <----
 ## Nachbau
