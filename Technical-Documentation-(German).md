@@ -1,5 +1,5 @@
 ## Inhalt
-- [Beschreibung des Projekts](#beschreibung-des-projekts)
+- [Beschreibung des Projekts](#beschreibung-des-projekts-tino2)
 - [Das Konzept](#das-konzept)
 - [Wie Funktionierts?](#wie-funktionierts)
 - [IDE Einrichten](#ide-einrichten)
