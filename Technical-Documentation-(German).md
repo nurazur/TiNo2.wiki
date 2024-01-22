@@ -13,11 +13,14 @@
 ## Beschreibung des Projekts TiNo2
 Das Funksystem ist sternförmig aufgebaut und besteht aus Sendern (Sensoren), Aktoren (Empfängern die eine Aktion auslösen) und einem Gateway. Der TiNo2 Sensor macht periodisch eine Messung, z.B. der Umgebungstemperatur und sendet das Ergebnis mit einer kurzen HF Aktivität ("Puls") an das Gateway. Dieses bereitet das Signal auf und speichert das Ergebnis in einer Datenbank, die z.B. von einem Cloud Service ausgewertet werden kann. Der TiNo2 Sensor kann gleichzeitig auch Überwachungsaufgaben übernehmen, wie z.B das Öffnen einer Türe melden. 
 
-Diese Entwicklung ist die zweite Generation des Projekts [TiNo](https://github.com/nurazur/TiNo). Im Wesentlichen wird der bekannte Prozessor ATmega328P durch einen modernen AVR ersetzt. im ersten Schritt ist dies ein ATmega4808, welcher eine Reihe von Verbesserungen und Erweiterungen bietet. In einem zweiten Schritt kann der AVR64DD32 eingesetzt werden, welcher zum ATmega4808 pin-kompatibel ist. 
+Diese Entwicklung ist die zweite Generation des Projekts [TiNo](https://github.com/nurazur/TiNo). Im Wesentlichen wird der bekannte Prozessor ATmega328P durch einen modernen AVR ersetzt. im ersten Schritt ist dies ein ATmega4808, welcher eine Reihe von Verbesserungen und Erweiterungen bietet. In einem zweiten Schritt kann der AVR64DD32 eingesetzt werden, welcher zum ATmega4808 pin-kompatibel ist.
+
+[Back to Top](https://github.com/nurazur/TiNo2/wiki/Technical-Documentation-(German)#inhalt)
 
 ## Das Konzept
 ### Minimale Kosten:
-Momentan ist die Auswahl des AVR64DD28 Processors mit dem RFM69HCW HF-Modul die kostengünstigste Variante. Weiterhin kann auf LDO's oder DC-DC Konverter verzichtet werden, da alle Module direkt mit einer 3V CR2032 Batterie, einer CR2450 Batterie oder einer 3V 1/2 AA Batterie betrieben werden können. Als Gehäuse für die Indoor-Variante kommt nur ein preisgünstiges PVC Standardgehäuse infrage, was leider nicht gerade stylisch daher kommt.  
+Momentan ist die Auswahl des AVR64DD28 Processors mit dem RFM69HCW HF-Modul die kostengünstigste Variante. Weiterhin kann auf LDO's oder DC-DC Konverter verzichtet werden, da alle Module direkt mit einer 3V CR2032 Batterie, einer CR2450 Batterie oder einer 3V 1/2 AA Batterie betrieben werden können. Als Gehäuse für die Indoor-Variante kommt nur ein preisgünstiges PVC Standardgehäuse infrage, was leider nicht gerade stylisch daher kommt. 
+
 
 ### minimale Grösse
 Aufgrund der verwendeten Frequenzen kann man die Baugrösse eines Sensors nicht beliebig verkleinern ohne grosse Zugeständnisse an die Performance zu machen. 
@@ -41,6 +44,8 @@ Ganz einfach: so einfach wie moeglich, nur so kompliziert wie unbedingt noetig. 
 #### Plug&Play Firmware
 Es wird ein Modul im Boards Manager der Arduino IDE bereitgestellt.
 #### Unkomplizierte Hardware
+
+[Back to Top](https://github.com/nurazur/TiNo2/wiki/Technical-Documentation-(German)#inhalt)
 
 ## Wie Funktionierts?
 Ein TiNo ist ein Sensor der periodisch eine Messung vornimmt und diese per Funksignal an ein Gateway überträgt.  Dieses Gateway besteht normalerweise aus einem als Empfänger konfigurierten TiNo der an einen Raspberry Pi über dessen seriellen Port angeschlossen ist. Das Gateway empfängt die Funksignale, dekodiert sie und wenn die Daten sinnvoll sind werden diese an den Raspberry Pi weitergegeben. Ausserdem quittiert das Gateway die Nachricht auf Aufforderung. Das zwischen Gateway und Raspberry von mir verwendete Protokoll ist einfach, könnte aber im Prinzip jedem beliebigen Standard folgen. 
