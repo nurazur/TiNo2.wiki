@@ -68,7 +68,7 @@ Die TiNo Boards sind so einfach wie möglich aufgebaut:
 ### Softwarearchitektur
 ![TiNo Sensor Software Architektur](https://github.com/nurazur/TiNo/blob/master/sw_flow.jpg)
 
-[Top](https://github.com/nurazur/TiNo2/wiki/Technical-Documentation-(German)#inhalt)
+[Back to Top](https://github.com/nurazur/TiNo2/wiki/Technical-Documentation-(German)#inhalt)
 ## IDE Einrichten
 1. Installiere MegaCoreX
 2. Installiere TiNo2 Bibliotheken
@@ -139,6 +139,7 @@ Die Onewire Bibliothek ist derzeit nicht mit den modernen AVR's kompatibel, dahe
 
 Die gelisteten Bibliotheken sind nicht mit im TiNo Package enthalten. Der Gedanke dahinter ist dass man die Bibliotheken ja auch für was anderes als TiNo verwenden kann.
 
+[Back to Top](https://github.com/nurazur/TiNo2/wiki/Technical-Documentation-(German)#inhalt)
 ## Firmware Kompilieren und Flashen
 Dazu braucht man, zumindest kurzfristig, einen UPDI Programmer.
 Zum Flashen von Sketchen gibt es zwei Konzepte. Im ersten Fall kopiert der Programmer den kompilierten Sketch in das Flash des TiNo2. D.h wann immer man einen neuen Sketch Flashen will, muss man den Programmer zur Hand haben.
@@ -171,7 +172,8 @@ Normales Flashen:
 - den Programmer seiner Wahl auswählen
 - COM Port des Programmers einstellen unter `Tools->Port`
 - In der Arduino IDE `sketch->Upload using Programmer` klicken. Jetzt kompiliert der Sketch, eventuell mit Warnungen (die man aber ignorieren kann) und lädt den binären Code auf das Board hoch.
- 
+
+[Back to Top](https://github.com/nurazur/TiNo2/wiki/Technical-Documentation-(German)#inhalt) 
 ***
  
 ## Nodes Konfigurieren
@@ -362,7 +364,7 @@ Dies ist die Normaleinstellung. Der interne Pullup ist Teil der Entprellschaltun
 
 ---> Bild mit Entprellungsschaltung <----
 
----> Bild mit Entprellungsschaltung <----
+[Back to Top](https://github.com/nurazur/TiNo2/wiki/Technical-Documentation-(German)#inhalt)
 ## Nachbau
 Aufgrund der überschaubaren Stückliste und des einfachen Aufbaus ist der Nachbau wirklich kinderleicht, ein wenig Lötfertigkeit vorausgesetzt. 
 ### Vorausetzungen: Was braucht man?
