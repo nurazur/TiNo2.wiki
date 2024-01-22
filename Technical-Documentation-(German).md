@@ -332,8 +332,8 @@ CHECKSUM | auto | wird beim Konfigurieren berechnet und dann eingetragen (Option
 *PCIxCONFIG.TIGGER**
 Konfigurations Register `PCIxCONFIG`setzt sich aus 2 Paramtern zusammen:
 x x x x x x x x
-      | | | | |___ TRIGGER BIT 0 
-      | | | |______TRIGGER BIT 1
+      &#124;| | | | |___ TRIGGER BIT 0
+<!>     | | | |______TRIGGER BIT 1
       | | |________TRIGGER BIT 2
       | |__________MODE BIT 0 
       |____________MODE BIT 1
