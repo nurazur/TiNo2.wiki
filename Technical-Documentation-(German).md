@@ -329,15 +329,36 @@ CHECKSUM | auto | wird beim Konfigurieren berechnet und dann eingetragen (Option
 
 #### PCI Trigger Byte Bitbelegung:
 
-*PCIxCONFIG.TIGGER**
 Konfigurations Register `PCIxCONFIG`setzt sich aus 2 Paramtern zusammen:
-x x x x x x x x
-      &#124;| | | | |___ TRIGGER BIT 0
-<!>     | | | |______TRIGGER BIT 1
-      | | |________TRIGGER BIT 2
-      | |__________MODE BIT 0 
-      |____________MODE BIT 1
 
+    x  x  x  m  m  t  t  t
+             |  |  |  |  |___ TRIGGER BIT 0
+             |  |  |  |_______TRIGGER BIT 1
+             |  |  |__________TRIGGER BIT 2
+             |  |_____________MODE BIT 0
+             |________________MODE BIT 1
+
+**PCIxCONFIG.TRIGGER**
+
+| Bedeutung |Wert | Bits 0-2
+|---|---|---|
+LOW |0| 0b000
+CHANGE|4|0b100
+FALLING|2|0b010 (Normaleinstellung)
+RISING|3| 0b011 (Einstellung für PIR)
+
+**PCIxCONFIG.MODE**
+
+| Bedeutung | Bedeutung | Bits 0-1
+|---|---|----|
+INPUT |0|0b00
+INPUT_PULLUP|2|0b10 (Normaleinstellung)
+
+Beispiel:
+0b00010010 = 0x012 - 18 (Dec) = INPUT_PULLUP und FALLING
+Dies ist die Normaleinstellung. Der interne Pullup ist Teil der Entprellschaltung mit einem externen Widerstand und einem Kondensator.
+
+---> Bild mit Entprellungsschaltung <----
 
 ---> Bild mit Entprellungsschaltung <----
 ## Nachbau
