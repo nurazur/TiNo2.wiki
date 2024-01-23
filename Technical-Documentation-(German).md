@@ -371,11 +371,11 @@ Dies ist die Normaleinstellung. Der interne Pullup ist Teil der Entprellschaltun
 
 [Back to Top](https://github.com/nurazur/TiNo2/wiki/Technical-Documentation-(German)#inhalt)
 ## Nachbau
-Aufgrund der überschaubaren Stückliste und des einfachen Aufbaus ist der Nachbau wirklich kinderleicht, ein wenig Lötfertigkeit vorausgesetzt. 
+Aufgrund der überschaubaren Stückliste und des einfachen Aufbaus ist der Nachbau einfach, ein wenig Lötfertigkeit vorausgesetzt.
 ### Vorausetzungen: Was braucht man?
 #### Hardware
 - USB-Seriell Adapter (FTDI oder kompatibel, CH340 geht auch aber auf das Pinning achten!, und immer den Jumper oder den Schalter auf 3.3V einstellen!)
-- ISP-Programmer
+- UDPI-Programmer
 - Gateway: etwas das einen seriellen Port öffnen, lesen, schreiben, anzeigen und speichern kann (PC, Raspberry Pi, ESP8266,...)
 - Lötkolben und Zubehör. Es sollte ein feiner Lötkolben für Elektronik sein, nicht gerade einer der mit Gas betrieben wird.
 
@@ -386,35 +386,34 @@ Aufgrund der überschaubaren Stückliste und des einfachen Aufbaus ist der Nachb
 ### Leiterplatten
 Die Leiterplatten bestelle ich gerne bei [seeedstudio](https://www.seeedstudio.com/fusion_pcb.html). Das dauert zwar 3 Wochen von der Bestellung bis zur Lieferung, dafür ist die Qualität aber sehr gut zum vernünftigen Preis. Die Layouts wurden mit [Autodesk Eagle](https://www.autodesk.com/products/eagle/overview) entworfen und sind [hier](https://github.com/nurazur/TiNo/tree/master/eagle) hinterlegt.
 ### Mechanik (Gehäuse)
-ich stelle hier zwei verschiedene Leiterplattendesigns vor:
-Die erste Leiterplatte verwendet die RFM69HCW bzw. RFM95 Pinbelegung und ist für das [Strapubox SP2043 Gehäuse](https://de.elv.com/search?sSearch=sp2043+strapubox) konzipiert. Damit kann man im Prinzip auch einen LoRa Node verwirklichen, entsprechende Software gibt es passend im Netz.
-Die zweite Leiterplatte ist mit der Pinbelegung des RFM69CW (kompatibel mit RFM12B) und für das [Strapubox MG307 Gehäuse](https://de.elv.com/strapubox-kunststoff-gehaeuse-mg-307-abs-45-x-30-x-16-mm-schwarz-101669?fs=2136987192​). Dies ist die kostensparendste Variante, da das Gehäuse weniger als 1 EUR kostet und auch der RFM69CW deutlich günstiger zu haben ist als ein RFM69HCW. 
-## Elektronik 
-### Schaltplan erklärt
-Das Besondere am TiNo ist dass die Schaltung wirklich nicht kompliziert ist. 
+Die  Leiterplatte verwendet die RFM69HCW bzw. RFM95 Pinbelegung und ist für das [Strapubox SP2043 Gehäuse](https://de.elv.com/search?sSearch=sp2043+strapubox) konzipiert. Damit kann man auch einen LoRa Node verwirklichen, entsprechende Software gibt es passend im Netz.
 
-Das Herzstück ist der Prozessor mit dem HF Modul. Das HF Modul kommuniziert über den SPI Bus, das sind die GPIO's D10(SS) D11(MOSI), D12(MISO) und D13(SCK). Ausserdem benutzt der Treiber einen Interrupt an GPIO D2, der auslöst wenn Daten empfangen werden. Derselbe GPIO D2 wird auch benutzt um das Ende einer Sendesequenz zu signalisieren.
-Die selben GPIO's werden vom ISP Adapter benutzt, denn die Programmierung des Prozessors erfolgt ebenso mit SPI Bus. Damit sich das HF Modul beim Programmieren über ISP nicht angesprochen fühlt, braucht es einen 10kOhm Pullup an der SS Leitung (D10). Im Sleep Mode beeinflusst dieser Widerstand den Ruhestrom nicht.
+## Elektronik
+### Schaltplan
+Das Besondere am TiNo ist dass die Schaltung wirklich nicht kompliziert ist.
 
-Optional kann der Prozessor im Sleep Modus mit einem externen Uhrenquarz (32.768 KHz) bestückt werden. Der Quarz benötigt noch zwei Lastkondensatoren von je 6pF oder 12pF, je nach Bauart des Quarzes. 
+Das Herzstück ist der Mikroprozessor mit dem HF Modul. Das HF Modul kommuniziert über den SPI Bus. Ausserdem benutzt der Treiber einen Interrupt an GPIO D14, der auslöst wenn Daten empfangen werden. Derselbe GPIO D14 wird auch benutzt um das Ende einer Sendesequenz zu signalisieren.
 
-Bei der Inbetriebnahme und zum Testen ist eine LED unglaublich hilfreich. Diese wird an GPIO D8 angeschlossen. je nach TiNo Boardausführung kann die LED in SMD und/oder bedrahteter Bauform eingesetzt werden. 
+Optional kann der Prozessor im Sleep Modus mit einem externen Uhrenquarz (32.768 KHz) bestückt werden. Der Quarz benötigt noch zwei Lastkondensatoren von je 6pF oder 12pF, je nach Spezifikation des Quarzes.
 
-Der Bequemlichkeit halber gibt es einen FTDI Adapter. Das Pinout des Adapters ist mit der Pinbelegung eines Arduino Pro Mini identisch, deshalb gibt es auch jede Menge USB-TTL Konverter im Netz mit genau diesem Pinout. 
+Bei der Inbetriebnahme und zum Testen ist eine LED unglaublich hilfreich. Diese wird an GPIO D19 angeschlossen. je nach TiNo Boardausführung kann die LED in SMD und/oder bedrahteter Bauform eingesetzt werden.
 
-Der I2C Bus wird auf den GPIO Ports A4 (SCL) und A5(SCK) angeschlossen. I2C Bus Komponenten werden durch GPIO D9 versorgt, damit sie im Sleep Modus keinen Strom verbrauchen. Beide Leitungen des I2C Busses brauchen Pullup Widerstände. Wird anstelle des HTU21D/SHT2x Chips ein Modul verwendet, braucht man diese Widerstände nicht da sie auf dem Modul bereits montiert sind.
+Der Bequemlichkeit halber gibt es einen FTDI Adapter. Das Pinout des Adapters ist mit der Pinbelegung eines Arduino Pro Mini identisch, deshalb gibt es auch jede Menge USB-TTL Konverter im Netz mit genau diesem Pinout.
+
+Der I2C Bus wird auf den GPIO Ports 2 (SCL) und 3(SCK) angeschlossen. I2C Bus Komponenten werden durch GPIO D25 versorgt, damit sie im Sleep Modus keinen Strom verbrauchen. Beide Leitungen des I2C Busses brauchen Pullup Widerstände. 
 
 
 ### Stückliste
-Die Preise für Bauteile schwanken stark. Daher sind die angegebenen Preise nur als Anhaltspunkt zu verstehen
+Die Preise für Bauteile schwanken stark. Die angegebenen Preise wurden Anfang 2024 erhoben und sind nur als Anhaltspunkt zu verstehen.
 
 | Bauteil | Preis | Bemerkung |
 |---|---|----|
-ATMega328p-au | ca. 1.20 EUR |
-RFM69CW | ca. 1.50 EUR  |
-HTU21D Sensor | ca. 1.30 EUR | IC's im DFN-6 Gehäuse kosten fast das selbe (ausser im 50er Pack)
+Leiterplatte | ca. 1.00 EUR| je nach Bestellmenge
+ATmega4808 | ca. 1.80 EUR |
+RFM69CW | ca. 2.00 EUR  |
+SHTC3 Sensor | ca. 1.00 EUR | je nach Menge. Einzelpreis 2.50
 Gehäuse | ca. 0.70  - 1.20 | je nach Typ
-Batteriehalter | 0.05 |
-Kleinteile |0.05 | Widerstände, Kondensatoren, LED in SMD Bauform *)
+Batteriehalter | 0.20 |
+Kleinteile |0.10 | Widerstände, Kondensatoren, LED in SMD Bauform *)
 
-*)Ich habe darauf geachtet dass man nicht allzu viele verschiedene Werte benoetigt. 
+*)Ich habe darauf geachtet dass man nicht allzu viele verschiedene Werte benoetigt.
