@@ -1,26 +1,28 @@
 # Wahl eines neuen Prozessors
-Der Atmega328P ist nicht mehr zu bekommen. Ein neuer, verfügbarer Prozessor muss her.
+Der Atmega328p war nicht mehr zu bekommen. Ein neuer, verfügbarer Prozessor muss her.
 Zuerst hab ich mir eine Kopie angesehen, den LGT8F328. Es ist der Versuch eines Klons, aber schon das Pinout passt nicht in bestehende Layouts.
 Der Chip wurde offensichtlich auf Geschwindigkeit und nicht auf niedrigen Stromverbrauch optimiert, daher für mein Projekt ungeeignet.
 
-#Kriterien:
-er sollte gleiche oder bessere technische Daten aufweisen, wie z.B. Stromverbrauch.
-Auch ein grosser Flash Speicher ist interessant, wenn man weiter denkt und zum Beispiel ein LoRa Node bauen will. 
-Wenn möglich sollte es ein Paket für die Arduino IDE geben.
-Er sollte vom Preis erschwinglich sein (niedrig).
-er sollte in einer Bauform lieferbar sein die man auch als Amateur verarbeiten kann (also kein BGA)
-er sollte lieferbar sein. 
-Meine Wahl fiel auf die AVR8X (megaAVR 0-Serie) Prozessoren.
+Anforderungen:
+- gleiche oder bessere technische Daten aufweisen als ATmega328p, z.B. Stromverbrauch.
+- grosser Flash Speicher z.B. um ein LoRaWAN Node zu realisieren. 
+- Es sollte es ein Paket für die Arduino IDE geben.
+- niedriger Preis.
+- in einer Bauform lieferbar, die man auch als Amateur verarbeiten kann (also kein BGA)
+- verfügbar und lieferbar. 
+
+Meine Wahl fiel auf die megaAVR 0-Series Prozessoren.
 
 # Technische Parameter
 ## Allgemeines
-Die technischen Daten des ATmega4808 sind mit dem Atmega328P vergleichbar, mit zahlreichen, teilweise sehr brauchbaren Verbesserungen. Eine wirklich gute Sache ist das SRAM von 4kBytes beim Atmega3208 und sogar 6kByte beim Atmega4808. Beim Atmega328P waren es nur 2kByte, wobei ich die Grenze mit dem TiNo schon erreicht habe und deshalb keine Klassen mehr dynamisch instanzieren konnte ohne einen Crash zu riskieren.
-Beim Stromverbrauch ist man anscheinend im aktiven Modus sowie im Ruhemodus an eine Grenze gekommen. Die Werte im Datenblatt unterscheiden sich nur marginal vom Atmega328P.
-    Das EEPROM hat sich auf 256 Byte (plus 64 Byte "Userrow") reduziert. Das schmerzt, weil ich bisher eine umfangreiche Tabelle im EEPROM gespeichert hatte welche die Drift des 32 MHz Quarzes des RFM Moduls modelliert. 
+Die technischen Daten des ATmega4808 sind mit dem Atmega328P vergleichbar, mit zahlreichen, teilweise sehr brauchbaren Verbesserungen.
+- Eine wirklich gute Sache ist das SRAM von 4kBytes beim Atmega3208 und sogar 6kByte beim Atmega4808. Beim Atmega328P waren es nur 2kByte, wobei ich dieses Limit mit dem TiNo schon erreicht habe.
+- Beim Stromverbrauch ist man anscheinend im aktiven Modus sowie im Ruhemodus an eine Grenze gekommen. Die Werte im Datenblatt unterscheiden sich nur marginal vom Atmega328P.
+- Das EEPROM hat sich auf 256 Byte (plus 64 Byte "Userrow") reduziert. Das schmerzt, weil ich bisher eine umfangreiche Tabelle im EEPROM gespeichert hatte welche die Drift des 32 MHz Quarzes des RFM Moduls modelliert. 
+- Schade finde ich dass der ADC immer noch nur 10 Bit Auflösung hat. Das reicht für die Batterieüberwachung im TiNo, aber für andere Aufgaben wäre eine 12 bit Auflösung wirklich wünschenswert.
 
 Daneben findet man bei dem neuen Prozessor eine Reihe neuer Funktionen, wie das "Event System", eine konfigurierbare Logik oder die "core independent Peripherals". Damit kann man z.B. eine LED blinken lassen während der Prozessor schläft, als einfachstes Beispiel für die Verwendung dieser Möglichkeiten beim TiNo2 fehlt mir allerdings im Moment die Phantasie. Eine Anwendung könnte sein, Pulse eines Anemometers zu zählen, den Prozessor regelmäßig aufzuwecken und den Zählerstand auslesen.
 Ob und wie das geht weiß ich im Moment noch nicht.
-Schade finde ich dass der ADC immer noch nur 10 Bit Auflösung hat. Das reicht für die Batterieüberwachung im TiNo, aber für andere Aufgaben wäre eine 12 bit Auflösung wirklich wünschenswert.
 
 ## Stromverbrauch
 Die Angaben im Datenblatt kann ich nicht nachvollziehen. Im Datenblatt ist ein Hinweis, dass die Maximalwerte den Limits in der Produktion entsprechen. Das deutet darauf hin dass Microchip einfach einen Takt anlegt und den unprogrammierten Chip vermisst. Das ist natürlich unrealistisch. Ich verwende zum Messen ein Testprogramm, aktiviere den internen Taktoszillator und messe den Strom während einer ewigen Schleife.   
