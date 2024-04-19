@@ -19,7 +19,7 @@ Die technischen Daten des ATmega4808 sind mit dem Atmega328P vergleichbar, mit z
 - Eine wirklich gute Sache ist das SRAM von 4kBytes beim Atmega3208 und sogar 6kByte beim Atmega4808. Beim Atmega328P waren es nur 2kByte, wobei ich dieses Limit mit dem TiNo schon erreicht habe.
 - Beim Stromverbrauch ist man anscheinend im aktiven Modus sowie im Ruhemodus an eine Grenze gekommen. Die Werte im Datenblatt unterscheiden sich nur marginal vom Atmega328P.
 - Das EEPROM hat sich auf 256 Byte (plus 64 Byte "Userrow") reduziert. Das schmerzt, weil ich bisher eine umfangreiche Tabelle im EEPROM gespeichert hatte welche die Drift des 32 MHz Quarzes des RFM Moduls modelliert. 
-- Schade finde ich dass der ADC immer noch nur 10 Bit Auflösung hat. Das reicht für die Batterieüberwachung im TiNo, aber für andere Aufgaben wäre eine 12 bit Auflösung wirklich wünschenswert.
+- Schade finde ich dass der ADC immer noch nur 10 Bit Auflösung hat. Das reicht für die Batterieüberwachung im TiNo, aber für andere Aufgaben wäre eine 12 bit Auflösung wirklich wünschenswert. Als hätte Microchip meinen Wunsch erhört, haben sie die Nachfolge Serie AVR-DD mit einem 12-Bit ADC ausgestattet. 
 
 Daneben findet man bei dem neuen Prozessor eine Reihe neuer Funktionen, 
 - das "Event System", 
@@ -87,15 +87,14 @@ SHT21, HTU21D und SHT31 sind in die Jahre gekommen. Von Sensirion gibt es einen 
 <br>Auf dem TiNo2 sind Ladeflächen für SHTC3 oder SHT4x vorgesehen. 
 
 # Serial Port 
-    Der Atmega4808 hat einen fraktionalen Baudraten Generator. Damit sind bei niedriger Taktfrequenz wesentlich höhere Baudraten möglich als beim Atmega328P. Ich verwende einen Takt von 1 MHz und kommuniziere ohne Probleme mit 57600 Bd. Schneller gehts laut Datenblatt bei 1MHz nicht. Beim Atmega328P musste ich den Taktgenerator nachstimmen um mit 4800 Bd sicher kommunizieren zu können. Das ist ein grosser Fortschritt, allerdings stehen Tests über Temperatur noch aus.
+Der Atmega4808 hat einen fraktionalen Baudraten Generator. Damit sind bei niedriger Taktfrequenz wesentlich höhere Baudraten möglich als beim Atmega328P. Ich verwende einen Takt von 1 MHz und kommuniziere ohne Probleme mit 57600 Bd. Schneller gehts laut Datenblatt bei 1MHz nicht. Beim Atmega328P musste ich den Taktgenerator nachstimmen um mit 4800 Bd sicher kommunizieren zu können. Das ist ein großer Fortschritt, allerdings stehen Tests über Temperatur noch aus.
 
 # Bootloader und Programmer
-    Die vom MegaCoreX bereitgestellten Optiboot Bootloader funktionieren soweit. Ich habe 3 verschiedene UPDI Programmer am TiNo2 ausprobiert, alle drei funktionieren gut.
-    1. JTAG2UPDI: ein Arduino Pro Mini als Programmer. Der Sketch dazu stammt von einem "ElTangas". Im original Sketch verwendet er einen UNO mit 16MHz Takt. 
-    Am pro Mini musste ich den Takt auf 8MHz reduzieren und auch die Übertragungsrate auf 57600Bd reduzieren. Das ist etwas tricky, so dass ich diese Variante Anfängern nicht empfehle.
-    2. SerialUPDI: Ein modifizierter handelsüblicher USB-Serial Adapter bei dem die RX Leitung über eine Schottky Diode mit der TX Leitung verbunden wird. Funktionierte auf Anhieb, auch mit hohen Baudraten. Ein sehr kostengünstiger Programmer (< 1 Euro!) der auch noch zuverlässig funktioniert und von der Arduino IDE unterstützt wird.
-    3. Atmel ICE Programmer und Debugger. Der Programmer kostet gut 100 Euro, aber wer mit Microchip Studio arbeiten will und debuggen will, fuer den lohnt sich die Anschaffung.
-    (Randnotitz: wenn man regelmäßig mit dem Debugger arbeitet, wird man denkfaul. Ich benutze den Debugger sehr sehr selten, nur wenn ich gar nicht mehr weiter komme.)
+Die vom MegaCoreX bereitgestellten Optiboot Bootloader funktionieren soweit. Ich habe 3 verschiedene UPDI Programmer am TiNo2 ausprobiert, alle drei funktionieren gut.
+1. JTAG2UPDI: ein Arduino Pro Mini als Programmer. Der Sketch dazu stammt von einem "ElTangas". Im original Sketch verwendet er einen UNO mit 16MHz Takt. Am pro Mini musste ich den Takt auf 8MHz reduzieren und auch die Übertragungsrate auf 57600Bd reduzieren. Das ist etwas tricky, so dass ich diese Variante Anfängern nicht empfehle.
+2. SerialUPDI: Ein modifizierter handelsüblicher USB-Serial Adapter bei dem die RX Leitung über eine Schottky Diode mit der TX Leitung verbunden wird. Funktionierte auf Anhieb, auch mit hohen Baudraten. Ein sehr kostengünstiger Programmer (< 1 Euro!) der auch noch zuverlässig funktioniert und von der Arduino IDE unterstützt wird.
+3. Atmel ICE Programmer und Debugger. Der Programmer kostet gut 100 Euro, aber wer mit Microchip Studio arbeiten will und debuggen will, für den lohnt sich die Anschaffung.
+(Randnotitz: wenn man regelmäßig mit dem Debugger arbeitet, wird man denkfaul. Ich benutze den Debugger sehr sehr selten, nur wenn ich gar nicht mehr weiter komme.)
 
 
 # Einstellungen in der Arduino IDE
