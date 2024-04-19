@@ -21,7 +21,13 @@ Die technischen Daten des ATmega4808 sind mit dem Atmega328P vergleichbar, mit z
 - Das EEPROM hat sich auf 256 Byte (plus 64 Byte "Userrow") reduziert. Das schmerzt, weil ich bisher eine umfangreiche Tabelle im EEPROM gespeichert hatte welche die Drift des 32 MHz Quarzes des RFM Moduls modelliert. 
 - Schade finde ich dass der ADC immer noch nur 10 Bit Auflösung hat. Das reicht für die Batterieüberwachung im TiNo, aber für andere Aufgaben wäre eine 12 bit Auflösung wirklich wünschenswert.
 
-Daneben findet man bei dem neuen Prozessor eine Reihe neuer Funktionen, wie das "Event System", eine konfigurierbare Logik oder die "core independent Peripherals". Damit kann man z.B. eine LED blinken lassen während der Prozessor schläft, als einfachstes Beispiel für die Verwendung dieser Möglichkeiten beim TiNo2 fehlt mir allerdings im Moment die Phantasie. Eine Anwendung könnte sein, Pulse eines Anemometers zu zählen, den Prozessor regelmäßig aufzuwecken und den Zählerstand auslesen.
+Daneben findet man bei dem neuen Prozessor eine Reihe neuer Funktionen, 
+- das "Event System", 
+- eine konfigurierbare Logik, CCL = custom configurable logic 
+- CIP = Core Independent Peripherals"
+
+Alle diese Funktionsbausteine funktionieren voellig unabhaengig vom Prozessor, nachdem sie konfiguriert sind.
+<br>Damit kann man z.B. eine LED blinken lassen während der Prozessor schläft, als einfachstes Beispiel. Für die Verwendung dieser Möglichkeiten beim TiNo2 fehlt mir allerdings im Moment die Phantasie. Eine Anwendung könnte sein, Pulse eines Anemometers zu zählen, den Prozessor regelmäßig aufzuwecken und den Zählerstand auslesen.
 Ob und wie das geht weiß ich im Moment noch nicht.
 
 ## Stromverbrauch
