@@ -26,7 +26,7 @@ Daneben findet man bei dem neuen Prozessor eine Reihe neuer Funktionen,
 - eine konfigurierbare Logik, CCL = custom configurable logic 
 - CIP = Core Independent Peripherals"
 
-Alle diese Funktionsbausteine funktionieren voellig unabhaengig vom Prozessor, nachdem sie konfiguriert sind.
+Alle diese Funktionsbausteine funktionieren völlig unabhängig vom Prozessor, nachdem sie konfiguriert sind.
 <br>Damit kann man z.B. eine LED blinken lassen während der Prozessor schläft, als einfachstes Beispiel. Für die Verwendung dieser Möglichkeiten beim TiNo2 fehlt mir allerdings im Moment die Phantasie. Eine Anwendung könnte sein, Pulse eines Anemometers zu zählen, den Prozessor regelmäßig aufzuwecken und den Zählerstand auslesen.
 Ob und wie das geht weiß ich im Moment noch nicht.
 
