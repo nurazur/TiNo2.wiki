@@ -82,9 +82,9 @@ Die "voll asynchronen" Pins sind beim TiNo übrigens nur Pins 10,14,18, und 22. 
 Die I2C Bibliotheken vom TiNo konnte ich 1:1 auf den TiNo2 übertragen. Es gab keinerlei Probleme. Anders als beim TiNo möchte ich aber nur noch Bibliotheken unverändert übernehmen. Deshalb wird es beim TiNo2 keine I2C Emulation ("SoftI2C" oder "SoftwareWire") geben. Alle verwendeten Bibliotheken stützen sich auf "Wire", dem im MegaCoreX integrierten TWI Interface.
 
 # Wahl eines neuen Feuchtigkeitssensors
-    SHT21, HTU21D und SHT31 sind in die Jahre gekommen. Von Sensirion gibt es einen interessanten Ersatz, den SHTC3, welcher in etwa die selben Daten aufweist wie ein SHT21, aber speziell für batteriebetriebene Anwendungen als low-cost IC konzipiert ist. 
-    Inzwischen gibt es auch die neue Reihe SHT40,SHT41,SHT43 und SHT45. SHT40 und SHT41 sind neben den guten Daten auch preislich interessant. Das DFN4 Gehäuse ist aber wirklich klein!
-    Auf dem TiNo2 sind Ladeflächen für SHTC3 oder SHT4x vorgesehen. 
+SHT21, HTU21D und SHT31 sind in die Jahre gekommen. Von Sensirion gibt es einen interessanten Ersatz, den SHTC3, welcher in etwa die selben Daten aufweist wie ein SHT21, aber speziell für batteriebetriebene Anwendungen als low-cost IC konzipiert ist. 
+<br>Inzwischen gibt es auch die neue Reihe SHT40,SHT41,SHT43 und SHT45. SHT40 und SHT41 sind neben den guten Daten auch preislich interessant. Das DFN4 Gehäuse ist aber wirklich klein!
+<br>Auf dem TiNo2 sind Ladeflächen für SHTC3 oder SHT4x vorgesehen. 
 
 # Serial Port 
     Der Atmega4808 hat einen fraktionalen Baudraten Generator. Damit sind bei niedriger Taktfrequenz wesentlich höhere Baudraten möglich als beim Atmega328P. Ich verwende einen Takt von 1 MHz und kommuniziere ohne Probleme mit 57600 Bd. Schneller gehts laut Datenblatt bei 1MHz nicht. Beim Atmega328P musste ich den Taktgenerator nachstimmen um mit 4800 Bd sicher kommunizieren zu können. Das ist ein grosser Fortschritt, allerdings stehen Tests über Temperatur noch aus.
