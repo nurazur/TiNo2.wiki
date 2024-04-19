@@ -32,18 +32,20 @@ Ob und wie das geht weiß ich im Moment noch nicht.
 
 ## Stromverbrauch
 Die Angaben im Datenblatt kann ich nicht nachvollziehen. Im Datenblatt ist ein Hinweis, dass die Maximalwerte den Limits in der Produktion entsprechen. Das deutet darauf hin dass Microchip einfach einen Takt anlegt und den unprogrammierten Chip vermisst. Das ist natürlich unrealistisch. Ich verwende zum Messen ein Testprogramm, aktiviere den internen Taktoszillator und messe den Strom während einer ewigen Schleife.   
-Takt[MHz]   gemessen@3.3V[mA]   Datenblatt
-    1           0.91
-    4           2.17
-    5           2.70                1.6
-    8           3.76                2.6
-    10          4.72                3.2
-    16          6.62
-    20          7.44
+
+| Takt[MHz] | gemessen@3.3V[mA] | Datenblatt |
+|-----------|-------------------|------------|
+| 1         | 0.91              |            |
+| 4         | 2.17              |            |
+| 5         | 2.70              | 1.6        |
+| 8         | 3.76              | 2.6        |
+| 10        | 4.72              | 3.2        |
+| 16        | 6.62              |            |
+| 20        | 7.44              |            |
+
     
-im TiNo2 sind diese Werte sogar noch etwas hoeher, wohl weil der Sketch viele verschiedene Operationen ausführt, Peripherie anspricht und nicht einfach nur in einer Endlosschleife dreht.
-    
-    
+im TiNo2 sind diese Werte sogar noch etwas höher, wohl weil der Sketch viele verschiedene Operationen ausführt, Peripherie anspricht und nicht einfach nur in einer Endlosschleife dreht.
+   
     
 # Arduino IDE support
 Atmega4808, Atmega3208 und Atmega1608 werden mit dem MegaCoreX unterstützt. Daneben gibt es noch einen Core für einen "Arduino Nano Every", welcher im Prinzip auch funktionieren könnte. 
