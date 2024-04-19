@@ -45,25 +45,23 @@ Die Angaben im Datenblatt kann ich nicht nachvollziehen. Im Datenblatt ist ein H
 
     
 im TiNo2 sind diese Werte sogar noch etwas höher, wohl weil der Sketch viele verschiedene Operationen ausführt, Peripherie anspricht und nicht einfach nur in einer Endlosschleife dreht.
-   
     
 # Arduino IDE support
 Atmega4808, Atmega3208 und Atmega1608 werden mit dem MegaCoreX unterstützt. Daneben gibt es noch einen Core für einen "Arduino Nano Every", welcher im Prinzip auch funktionieren könnte. 
-Im Prinzip funktionieren einfache Sketches des Atmega328P unverändert auch auf dem Atmega3208. Da die Peripherie der Atmega 0-Serie komplett neu ist, 
-wird es bei Timern/PWM, Ruhemodi, Interrupts oder ADC komplizierter, und man muss sich mit dem Datenblatt beschäftigen, soweit man die Möglichkeiten des Chips verstehen will. Hier möchte ich ausdrücklich Stefan Wagner für die Beispiel Sketches danken. Er hat mit dem "Wagiminator" das erste Makerboard zur Verfügung gestellt, und einige grundlegende Code Schnipsel mit dazu die sehr wertvoll für mich sind.
+Im Prinzip funktionieren einfache Sketches des Atmega328P unverändert auch auf dem Atmega3208. Da die Peripherie der Atmega 0-Serie aber komplett neu ist, wird es bei Timern/PWM, Ruhemodi, Interrupts oder ADC komplizierter, und man muss sich mit dem Datenblatt beschäftigen, soweit man die Möglichkeiten des Chips verstehen will. Hier möchte ich ausdrücklich Stefan Wagner für die Beispiel Sketches danken. Er hat mit dem "Wagiminator" das erste Makerboard zur Verfügung gestellt, und einige grundlegende Code Schnipsel mit dazu die sehr wertvoll für mich sind.
 
 # Schlafmodi
 Schlafmodus ist durch den MegaCoreX verfügbar. Der Timer wird mit dem Internen 32 KHz Oszillator betrieben oder per externem 32.768kHz Quarz. 
 In beiden Modi messe ich einen Ruhestrom von etwas unter 2uA. 
 
-# Watch Dog Timer
-Mit dem PIT (Periodic Interrupt Timer) ist ein perfekter Mechanismus vorhanden um den TiNo regelmäßig aus dem Schlaf aufzuwecken und Messungen machen zu lassen. Danke an Stefan Wagner für den Code Schnipsel. 
+# Echtzeituhr - Real Time Clock (RTC)
+Mit der RTC und dem dem PIT (Periodic Interrupt Timer) ist ein perfekter Mechanismus vorhanden um den TiNo regelmäßig aus dem Schlaf aufzuwecken und Messungen machen zu lassen. Danke an Stefan Wagner für den Code Schnipsel. 
 
 # ADC
-es gibt einen einzigen ADC mit 10 bit. Seine Eingänge und Referenzspannugen kann man auswählen. Nicht alle Pins sind Analogeingänge. Als Referenzspannungen hat man intern 0.55V, 1.1V, 1.5V, 2.4V, 4.3V oder die Versorgungsspannung zur Auswahl. Als ADC Eingang stehen neben 15 möglichen GPIO's auch die interne Referenzspannung und ein Temperatursensor zur Verfügung. Damit kann man ohne externe Bauteile und ganz einfach die Batteriespannung überwachen, mit etwa 10mV Auflösung, wie gehabt. Den Temperatursensor hab ich noch nicht getestet.
+es gibt einen einzigen ADC mit 10 bit. Seine Eingänge und Referenzspannugen kann man auswählen. Nicht alle Pins sind Analogeingänge. Als Referenzspannungen hat man intern 0.55V, 1.1V, 1.5V, 2.4V, 4.3V oder die Versorgungsspannung zur Auswahl. Als ADC Eingang stehen neben 15 möglichen GPIO's auch die interne Referenzspannung und ein Temperatursensor zur Verfügung. Damit kann man ohne externe Bauteile und ganz einfach die Batteriespannung überwachen, mit etwa 10mV Auflösung, wie gehabt. Den Temperatursensor kann man vergessen, trotz Werkskalibrierung liefert der Sensor Messungen von etwa +/- 3 Grad Abweichung von der Referenz.
 
 # Fuses
-Wie bisher programmiert die Arduino IDE die Fuses zusammen mit dem Bootloader. Die wichtigste Fuse ist dabei die Auswahl zwischen internem 16MHz oder 20 MHz Osczillator. Ist die Fuse auf 20MHz eingestellt, kann man Code kompilieren der auch mit 10 oder 5 MHz arbeitet, weil der Compiler nur den Frequenzteiler vorgibt (hier 2 oder 4). Beim TiNo ist 16MHz per Fuse voreingestellt. Der Standard Sender Sketch wird für 4 MHz Takt kompiliert.
+Wie bisher programmiert die Arduino IDE die Fuses zusammen mit dem Bootloader. Die wichtigste Fuse ist dabei die Auswahl zwischen internem 16MHz oder 20 MHz Osczillator. Ist die Fuse auf 20MHz eingestellt, kann man Code kompilieren der auch mit 10 oder 5 MHz arbeitet, weil der Compiler nur den Frequenzteiler vorgibt (hier 2 oder 4). Beim TiNo ist 16MHz per Fuse voreingestellt. Der Standard Sender Sketch wird für 4 oder 1 MHz Takt kompiliert.
 
 # System Takt
 Der Chip operiert mit einem internen 20MHz bzw. 16 MHz Oszillator. 
@@ -91,9 +89,9 @@ Der Atmega4808 hat einen fraktionalen Baudraten Generator. Damit sind bei niedri
 
 # Bootloader und Programmer
 Die vom MegaCoreX bereitgestellten Optiboot Bootloader funktionieren soweit. Ich habe 3 verschiedene UPDI Programmer am TiNo2 ausprobiert, alle drei funktionieren gut.
-1. JTAG2UPDI: ein Arduino Pro Mini als Programmer. Der Sketch dazu stammt von einem "ElTangas". Im original Sketch verwendet er einen UNO mit 16MHz Takt. Am pro Mini musste ich den Takt auf 8MHz reduzieren und auch die Übertragungsrate auf 57600Bd reduzieren. Das ist etwas tricky, so dass ich diese Variante Anfängern nicht empfehle.
-2. SerialUPDI: Ein modifizierter handelsüblicher USB-Serial Adapter bei dem die RX Leitung über eine Schottky Diode mit der TX Leitung verbunden wird. Funktionierte auf Anhieb, auch mit hohen Baudraten. Ein sehr kostengünstiger Programmer (< 1 Euro!) der auch noch zuverlässig funktioniert und von der Arduino IDE unterstützt wird.
-3. Atmel ICE Programmer und Debugger. Der Programmer kostet gut 100 Euro, aber wer mit Microchip Studio arbeiten will und debuggen will, für den lohnt sich die Anschaffung.
+1. **JTAG2UPDI**: ein Arduino Pro Mini als Programmer. Der Sketch dazu stammt von einem "ElTangas". Im original Sketch verwendet er einen UNO mit 16MHz Takt. Am pro Mini musste ich den Takt auf 8MHz reduzieren und auch die Übertragungsrate auf 57600Bd reduzieren. Das ist etwas tricky, so dass ich diese Variante Anfängern nicht empfehle.
+2. **SerialUPDI**: Ein modifizierter handelsüblicher USB-Serial Adapter bei dem die RX Leitung über eine Schottky Diode mit der TX Leitung verbunden wird. Funktionierte auf Anhieb, auch mit hohen Baudraten. Ein sehr kostengünstiger Programmer (< 1 Euro!) der auch noch zuverlässig funktioniert und von der Arduino IDE unterstützt wird.
+3. **Atmel ICE** Programmer und Debugger. Der Programmer kostet gut 100 Euro, aber wer mit Microchip Studio arbeiten will und debuggen will, für den lohnt sich die Anschaffung.
 (Randnotitz: wenn man regelmäßig mit dem Debugger arbeitet, wird man denkfaul. Ich benutze den Debugger sehr sehr selten, nur wenn ich gar nicht mehr weiter komme.)
 
 
