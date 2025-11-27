@@ -30,7 +30,7 @@ Indoor enclosure: simple low-cost PVC case (not stylish).
 ### Minimal size
 
 Due to RF frequency, size cannot be reduced arbitrarily without performance loss.
-Boards around 35×50 mm work well in 868 MHz ISM; acceptable in 433 MHz as well.
+Boards around 35×50 mm work perfectly in 868 MHz ISM; performance is acceptable in 433 MHz as well.
 
 ### Minimal power consumption
 
@@ -102,7 +102,3 @@ TiNo boards are minimal:
 ### Software Architecture
 
 (Flow diagram in original)
-
----
-
-Wenn du willst, kann ich den Text noch weiter kürzen (telegrammstil) oder technischer machen.
