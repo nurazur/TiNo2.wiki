@@ -1,15 +1,15 @@
 ## Contents
 
-* [[Project Description](https://chatgpt.com/c/692878d4-64d4-832b-afa2-f1c023a20d20#project-description-tino2)](#project-description-tino2)
-* [[Concept](https://chatgpt.com/c/692878d4-64d4-832b-afa2-f1c023a20d20#concept)](#concept)
-* [[How It Works](https://chatgpt.com/c/692878d4-64d4-832b-afa2-f1c023a20d20#how-it-works)](#how-it-works)
-* [[IDE Setup](https://chatgpt.com/c/692878d4-64d4-832b-afa2-f1c023a20d20#ide-setup)](#ide-setup)
-* [[Firmware Build & Flash](https://chatgpt.com/c/692878d4-64d4-832b-afa2-f1c023a20d20#firmware-build--flash)](#firmware-build--flash)
-* [[Node Configuration](https://chatgpt.com/c/692878d4-64d4-832b-afa2-f1c023a20d20#node-configuration)](#node-configuration)
-* [[Replication](https://chatgpt.com/c/692878d4-64d4-832b-afa2-f1c023a20d20#replication)](#replication)
-* [[Electronics](https://chatgpt.com/c/692878d4-64d4-832b-afa2-f1c023a20d20#electronics)](#electronics)
-* [[PCBs](https://chatgpt.com/c/692878d4-64d4-832b-afa2-f1c023a20d20#pcbs)](#pcbs)
-* [[Mechanics](https://chatgpt.com/c/692878d4-64d4-832b-afa2-f1c023a20d20#mechanics)](#mechanics) (Enclosure)
+* [Project Description](#project-description-tino2)
+* [Concept](#concept)
+* [How It Works](#how-it-works)
+* [IDE Setup](#ide-setup)
+* [Firmware Build & Flash](#firmware-build--flash)
+* [Node Configuration](#node-configuration)
+* [Replication](#replication)
+* [Electronics](#electronics)
+* [PCBs](#pcbs)
+* [Mechanics](#mechanics) (Enclosure)
 
 ## Project Description TiNo2
 
@@ -17,7 +17,7 @@ The RF system is a star-shaped network and consists of transmitters (sensors), a
 A TiNo2 sensor performs periodic measurements (e.g., temperature) and sends the result via a short RF “pulse” to the gateway. The gateway processes the frame and stores data in a database for further cloud evaluation.
 The TiNo2 sensor can also perform monitoring functions (e.g., door-open detection).
 
-This is the second generation of the [[TiNo](https://github.com/nurazur/TiNo)](https://github.com/nurazur/TiNo) project. The ATmega328P is replaced by a modern AVR. First step: ATmega4808 with several improvements; second step: AVR64DD32 (pin-compatible).
+This is the second generation of the [TiNo](https://github.com/nurazur/TiNo) project. The ATmega328P is replaced by a modern AVR. First step: ATmega4808 with several improvements; second step: AVR64DD32 (pin-compatible).
 
 ## Concept
 
