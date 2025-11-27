@@ -23,4 +23,9 @@ The GUI makes configuring and setting up a TiNo2 significantly easier, more unde
 * Copy->Eeprom: copy all configuration parameters from GUI to device. 
 
 ## Battery Voltage Calibration
-for precise Battery Voltage measureements during operation, the supply voltage must be known at the time of calibration. This voltage must be stored, in mV units, in the fiel `VCCatCAL`
+for precise Battery Voltage measureements during operation, the supply voltage must be known at the time of calibration. This voltage must be stored, in mV units, in the field `VCCatCAL`. Then, The reference ADC value must be measured and stored in the field `VCCADC_CAL`
+<img width="227" height="47" alt="image" src="https://github.com/user-attachments/assets/8540e4c3-2326-4d97-ada1-c5c85e28e68a" />
+
+* Vbatt Cal.   : Measure Vbatt ADC and store in device
+* Vbatt Measure: Test Battery Voltage. The resolution of the measurement is approximately 10mV
+
