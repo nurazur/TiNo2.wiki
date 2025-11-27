@@ -24,8 +24,29 @@ The GUI makes configuring and setting up a TiNo2 significantly easier, more unde
 
 ## Battery Voltage Calibration
 for precise Battery Voltage measureements during operation, the supply voltage must be known at the time of calibration. This voltage must be stored, in mV units, in the field `VCCatCAL`. Then, The reference ADC value must be measured and stored in the field `VCCADC_CAL`
+
 <img width="227" height="47" alt="image" src="https://github.com/user-attachments/assets/8540e4c3-2326-4d97-ada1-c5c85e28e68a" />
 
 * Vbatt Cal.   : Measure Vbatt ADC and store in device
 * Vbatt Measure: Test Battery Voltage. The resolution of the measurement is approximately 10mV
+
+## Raw Commands
+
+<img width="189" height="43" alt="image" src="https://github.com/user-attachments/assets/4ddd5164-b1f3-4941-a5fe-3b45de047e2b" />
+
+## Load and Save Files
+
+<img width="218" height="47" alt="image" src="https://github.com/user-attachments/assets/a52ad191-dda1-4fb8-baa2-5be59a0aa9b9" />
+
+## Sensorconfig
+
+<img width="238" height="364" alt="image" src="https://github.com/user-attachments/assets/55c71ab8-89a0-46aa-8614-f12048e4949f" />
+
+## Help 
+
+## Pin Change Interrupts (PCI)
+
+<img width="414" height="299" alt="image" src="https://github.com/user-attachments/assets/15c1278a-abaa-4198-99ef-1d9b90fa2ea6" />
+
+
 
