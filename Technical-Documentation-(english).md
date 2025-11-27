@@ -333,3 +333,107 @@ The following table lists the possible command options:
 |`wl` | write long int value to to EEPROM.  Syntax: `wl,<addr>,<value>`, value format can be hex
 |`wu` | write unsigned int value to EEPROM. Syntax: `wu,<addr>,<value>`
 |`x` | exit calibration mode, data are copied to eeeprom and continue with loop()
+<html>
+<body>
+<!--StartFragment--><p data-start="62" data-end="520">The tool is originally interactive, meaning you access the EEPROM <em data-start="128" data-end="138">manually</em> and configure it directly. This is only practical to a certain extent—e.g., for quickly changing an ID or checking EEPROM integrity.<br data-start="271" data-end="274">
+To simplify configuration, you can write parameters into a text file, edit them, and upload them to the EEPROM via a <code data-start="391" data-end="395">cp</code> command.<br data-start="404" data-end="407">
+Most actions can also be triggered through command-line options.<br data-start="471" data-end="474">
+The following options are currently supported:</p>
+
+Option | Description
+-- | --
+-pwd | Send the password stored in the tool
+-cs | Read the EEPROM checksum
+-ls | List EEPROM values
+-cp,<filename> | Copy a config file to the TiNo
+-s | Compute and store checksum
+-x | Encrypt EEPROM and save data
+-q | Quit the tool
+
+
+<p data-start="835" data-end="869">A command line may look like this:</p>
+<p data-start="871" data-end="947"><code data-start="871" data-end="947">python tino2cal_v02.py COM8 57600 -pwd -cp,sensor_eeprom.cfg -ls -cs -x -q</code></p>
+<p data-start="949" data-end="1059">In this example, tino2cal connects to the TiNo2 board on COM8 at 57600 baud and executes the options in order:</p>
+<ol data-start="1061" data-end="1319">
+<li data-start="1061" data-end="1113">
+<p data-start="1064" data-end="1113"><code data-start="1064" data-end="1070">-pwd</code> sends the internal password to the TiNo2</p>
+</li>
+<li data-start="1114" data-end="1179">
+<p data-start="1117" data-end="1179"><code data-start="1117" data-end="1140">-cp,sensor_eeprom.cfg</code> uploads the file <code data-start="1158" data-end="1177">sensor_eeprom.cfg</code></p>
+</li>
+<li data-start="1180" data-end="1215">
+<p data-start="1183" data-end="1215"><code data-start="1183" data-end="1188">-ls</code> displays EEPROM contents</p>
+</li>
+<li data-start="1216" data-end="1256">
+<p data-start="1219" data-end="1256"><code data-start="1219" data-end="1224">-cs</code> reads and checks the checksum</p>
+</li>
+<li data-start="1257" data-end="1289">
+<p data-start="1260" data-end="1289"><code data-start="1260" data-end="1264">-x</code> exits calibration mode</p>
+</li>
+<li data-start="1290" data-end="1319">
+<p data-start="1293" data-end="1319"><code data-start="1293" data-end="1297">-q</code> terminates tino2cal</p>
+</li>
+</ol>
+<p data-start="1321" data-end="1393" data-is-last-node="" data-is-only-node="">tino2cal works on Windows (Python required) and on Raspberry Pi (Linux).</p><!--EndFragment-->
+</body>
+</html>
+
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><h2>Replication</h2>
+<p>Due to the manageable bill of materials and simple design, replication is straightforward, requiring only basic soldering skills.</p>
+<h3>Requirements: What do you need?</h3>
+<p><strong>Hardware</strong></p>
+<ul>
+<li>
+<p>USB-Serial adapter (FTDI or compatible, CH340 works too, but check pinout! Always set jumper or switch to 3.3V)</p>
+</li>
+<li>
+<p>UPDI programmer</p>
+</li>
+<li>
+<p>Gateway: device capable of opening a serial port, reading, writing, displaying, and saving (PC, Raspberry Pi, ESP8266, ...)</p>
+</li>
+<li>
+<p>Soldering iron and accessories: a fine electronics soldering iron is recommended, not a gas-powered one</p>
+</li>
+</ul>
+<p><strong>Software</strong></p>
+<ul>
+<li>
+<p>Python (preinstalled on Raspberry Pi)</p>
+</li>
+<li>
+<p>Arduino IDE</p>
+</li>
+</ul>
+<h3>PCBs</h3>
+<p>PCBs are preferably ordered from Seeedstudio. Delivery takes about 3 weeks, but quality is very good at a reasonable price. Layouts were designed in Autodesk Eagle and are available online.</p>
+<h3>Mechanics (Enclosure)</h3>
+<p>The PCB uses the RFM69HCW or RFM95 pinout and is designed for the Strapubox SP2043 enclosure. A LoRa node can also be implemented using this case, with suitable software available online.</p>
+<h3>Electronics</h3>
+<p><strong>Schematic</strong><br>
+TiNo circuitry is very simple.</p>
+<p>The core is the microprocessor with the RF module, which communicates via SPI. The driver also uses an interrupt on GPIO D14, triggered when data is received. The same GPIO D14 signals the end of a transmission sequence.</p>
+<p>Optionally, the processor can use an external 32.768 kHz crystal in sleep mode. Two load capacitors (6pF or 12pF) are required depending on the crystal specification.</p>
+<p>A LED is highly useful for testing and is connected to GPIO D19. Depending on the TiNo board version, it may be SMD or through-hole.</p>
+<p>For convenience, a FTDI adapter can be used. Its pinout matches an Arduino Pro Mini, so many USB-TTL converters with the same pinout are available.</p>
+<p>The I2C bus is connected to GPIO 2 (SCL) and 3 (SCK). I2C components are powered via GPIO D25 to prevent power consumption in sleep mode. Both I2C lines require pull-up resistors.</p>
+<h3>Bill of Materials</h3>
+<p>Prices vary; the listed prices were collected in early 2024 and are approximate.</p>
+
+Component | Price | Note
+-- | -- | --
+PCB | ~1.00 EUR | depends on order quantity
+ATmega4808 | ~1.80 EUR |  
+RFM69CW | ~2.00 EUR |  
+SHTC3 sensor | ~1.00 EUR | depends on quantity, single ~2.50
+Enclosure | 0.70–1.20 | depends on type
+Battery holder | 0.20 |  
+Small parts | 0.10 | resistors, capacitors, SMD LED
+
+</body></html><!--EndFragment-->
+</body>
+</html>
+
+
