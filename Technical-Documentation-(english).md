@@ -43,18 +43,17 @@ Battery life depends on four factors:
 1. Battery: built-in CR2032 holder (~200 mAh usable).
 2. TX pulse energy: pulse duration and power optimized; ~20% lower than original TiNo.
 3. Sleep current: modern AVRs draw ~2 µA with or without crystal. External RTC crystal only needed for precise intervals.
-4. Pulse rate: at 1 pulse/min, TX dominates; at 1 pulse/hour, sleep dominates.
+4. Pulse rate: at 1 pulse/min, TX current dominates; at 1 pulse/hour, sleep current dominates.
 
 Typical temp/humidity sensor sending every 30 min: CR2032 lasts ~5 years.
 Details: see blog link.
 
 ### Maximum range
 
-Compared to TiNo, TiNo2 has an optional internal antenna (may be directional and detuned by nearby objects).
+Compared to TiNo, TiNo2 has an optimized internal antenna (may be slightly directional and detuned by nearby objects).
 Wire antenna supported as alternative.
 
 ### Maximum security
-
 Protocol is encrypted. Key cannot be read once memory is locked.
 Rolling code prevents replay attacks.
 
