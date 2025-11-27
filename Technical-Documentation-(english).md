@@ -100,50 +100,209 @@ TiNo boards are minimal:
 
 ![TiNo HP Anschlüsse Oberseite](https://github.com/nurazur/TiNo2/blob/master/Pics/V3C_Top_labels.jpg)
 ![TiNo HP Anschlüsse Unterseite](https://github.com/nurazur/TiNo2/blob/master/Pics/V3C_bottom_labels.jpg)
+
 ### Software Architecture
 ![TiNo Sensor Software Architektur](https://github.com/nurazur/TiNo/blob/master/sw_flow.jpg)
-
-Hier ist die **knappe technische englische Übersetzung** – stichpunktartig, minimal formuliert:
+---
+Hier ist die **kurze, technische, englische Übersetzung** der drei gelieferten Textblöcke.
 
 ---
 
-### Hardware Architecture
+# **Hardware Architecture**
 
-The TiNo boards are kept as simple as possible:
+TiNo boards are designed to be as simple as possible:
 
 * powered directly from a 3V battery
 * AVR microcontroller
-* RFM69HCW or RFM95 module (HopeRF)
+* RFM69HCW or RFM95 RF module (HopeRF)
 * PCB footprints for SHTC3 and SHT4x
-* connector options for any I2C sensor
+* connector options for any I²C sensor
 * battery holder
 * UPDI pin for flashing
-* FTDI adapter header (1×6)
-* several GPIOs (depending on board) for analog/digital events (e.g., button press)
+* FTDI adapter header, 1×6 pin
+* various GPIOs depending on board, configurable for analog/digital events (e.g., button press)
 * status LED
 * optional SMA connector on some boards (external antenna)
-* each board designed for a specific enclosure, but usable elsewhere
+* each board matched to a specific enclosure, but usable elsewhere
 
 ---
 
-## Arduino IDE Setup
+# **IDE Setup**
 
 1. Install MegaCoreX
 2. Install TiNo2 libraries
 
-### Installing MegaCoreX via Boards Manager (standard method)
+## Installing MegaCoreX via Boards Manager (recommended)
 
-* Start the Arduino IDE.
-* Open **File → Preferences**.
-* In **Additional Boards Manager URLs**, add:
+* Start Arduino IDE
+* Open **File → Preferences**
+* Under **Additional Boards Manager URLs**, add:
 
   ```
   https://mcudude.github.io/MegaCoreX/package_MCUdude_MegaCoreX_index.json
   ```
-* Separate multiple URLs with commas.
+* Separate multiple URLs with a comma
 * Open **Tools → Board → Boards Manager…**
-* Wait for platform list to update.
-* Search for **MegaCoreX** and select it.
-* Click **Install**.
-* After installation, close the **Boards Manager** window.
+* Wait for platform list to load
+* Find **[MegaCoreX](https://github.com/MCUdude/MegaCoreX)**, click it
+* Click **Install**
+* Close the Boards Manager when finished
 
+## Manual MegaCoreX installation (alternative)
+
+* Open the [MegaCoreX](https://github.com/MCUdude/MegaCoreX) page
+* Download ZIP via **Code → Download ZIP**
+* Extract the ZIP
+* In your sketch folder, create a **hardware** directory if it doesn’t exist
+* Move the extracted folder into **hardware**
+* Start Arduino IDE; a new **MegaCoreX** category appears in the Boards menu
+
+## Installing the TiNo2 package
+
+* Start Arduino IDE
+* Open **File → Preferences**
+* Add this URL under **Additional Boards Manager URLs**:
+
+  ```
+  https://raw.githubusercontent.com/nurazur/TiNo2/master/package_nurazur_TiNo2_index.json
+  ```
+* Separate multiple URLs with commas
+* Open **Tools → Board → Boards Manager…**
+* Wait for platform list to load
+* Find **nurazur TiNo2 Boards**, click it
+* Click **Install** (installs RF protocol libraries)
+* Close Boards Manager when done
+
+---
+
+# **Receiver (Gateway)**
+
+The gateway is compiled for a 16 MHz board.
+Select the board **“TiNo2 receiver”** under **TiNo2-megaavr** in the Arduino IDE.
+This is the default bootloader-based variant.
+To flash without an existing bootloader, select **“TiNo2 (ATmega4808)”**, which exposes parameters such as *Bootloader Yes/No*.
+
+For advanced configurations, the board **MegaCoreX → 4808** may be used, but many settings are irrelevant or harmful for TiNo—use with caution.
+
+Power users may use **avrdude** directly from the command line to read fuses, erase/flash EEPROM, or flash compiled *.hex* files without using the Arduino IDE.
+
+---
+
+# **Sender (Node)**
+
+The sensor node is compiled for a 1 MHz or 4 MHz board.
+Select **“TiNo2 Sender Standard Config”** under **TiNo2-megaavr**.
+The board menu then offers parameters such as:
+
+* internal clock 1 MHz / 4 MHz
+* Bootloader Yes / No
+
+---
+
+# **Install Additional Libraries**
+
+The following libraries are **mandatory** in addition to the TiNo board package:
+
+- HTU21D : [https://github.com/enjoyneering/HTU21D](https://github.com/enjoyneering/HTU21D)
+- BME280 : [https://www.github.com/finitespace/BME280](https://www.github.com/finitespace/BME280)
+- MAX31865 : [https://github.com/olewolf/arduino-max31865](https://github.com/olewolf/arduino-max31865)
+- SHT3x, SHTC3, SHT4x : [https://github.com/Sensirion/arduino-sht](https://github.com/Sensirion/arduino-sht)
+
+**optionale** libraries, when required:
+- DS18B20 :
+- Onewire Fork [https://github.com/nurazur/OneWire](https://github.com/nurazur/OneWire)
+- Dallas temperature [https://github.com/milesburton/Arduino-Temperature-Control-Library](https://github.com/milesburton/Arduino-Temperature-Control-Library)
+- MAX31855 : [https://github.com/RobTillaart/MAX31855_RT](https://github.com/RobTillaart/MAX31855_RT)
+- MAX31856 : [https://wiki.cnc.xyz/MAX31856](https://wiki.cnc.xyz/MAX31856)
+
+The OneWire library is currently incompatible with modern AVRs; a fixed version is available in my GitHub repository.
+These libraries are not included in the TiNo package by design, so they remain usable for non-TiNo projects.
+
+# **Compiling and Flashing Firmware**
+A UPDI programmer is required, at least initially.
+
+Two flashing methods:
+
+Direct flashing:
+The programmer writes the compiled sketch directly to flash; required each time you upload a new sketch.
+
+Bootloader-based flashing:
+A bootloader is flashed once in the lifetime of the Tino2.
+After reset, the bootloader checks whether a new sketch should be loaded; if yes, it receives it via UART and writes it to flash; otherwise it starts the existing sketch.
+Unlike earlier versions, TiNo2 does not require manual fuse programming. fuses are set automatically on each flash operation.
+Bootloader flashing is optional, but recommended because it removes the need for a programmer for uploading sketches.
+
+Anyone building TiNo2 boards needs a UPDI programmer, e.g. ATMEL ICE (fully featured but expensive).
+A cheaper alternative is the serialUPDI programmer, which can be assembled for <2 EUR.
+
+All TiNo2 units I supply already include a bootloader, so no programmer is required for them.
+
+### Flashing with FTDI / USB-Serial Adapter
+
+One-time procedure when starting the board for the first time:
+
+* Connect the programmer to the board’s UPDI pin.
+* If using **serialUPDI**: select **Tools → Programmer → serialUPDI (230400 baud)**.
+* Otherwise select your preferred programmer.
+* Set the programmer’s COM port under **Tools → Port**.
+* Select the setup depending on the application: “Sender” or “Receiver”. Choose the **no-bootloader** option.
+* Click **Tools → Burn Bootloader**. The board is now configured with the selected parameters and the bootloader is flashed.
+
+Normal flashing:
+
+* Select the COM port of the serial interface: **Tools → Port**.
+* Click **Sketch → Upload**. The sketch is compiled and flashed.
+
+### Flashing with ISP Adapter and Programmer
+
+* Connect the programmer to the board’s UPDI pin.
+* Select the setup depending on the application: “Sender” or “Receiver”. Choose the **no-bootloader** option.
+* Select your programmer.
+* Set the programmer’s COM port under **Tools → Port**.
+* In the Arduino IDE, click **Sketch → Upload using Programmer**. The sketch compiles (warnings may appear but can be ignored) and the binary is uploaded to the board.
+
+---
+
+## Configuring Nodes
+
+After flashing, nodes and gateways are **not** ready for operation.
+The EEPROM must first be filled with valid data (“calibrated”).
+
+### Python Tool `tino2cal.py`
+
+At startup, the TiNo reads the EEPROM. Since the data is encrypted, it decrypts it and checks the checksum.
+
+If the checksum matches:
+
+* The TiNo sends **"CAL?"** over the serial port. If a `'y'` is received within 250 ms, it enters calibration mode.
+  If no answer arrives, it sends **"timeout"** as a debug message. This is normal and only visible when connected directly via a terminal program (e.g., minicom, TeraTerm).
+
+If the checksum does **not** match:
+
+* The TiNo enters calibration mode immediately.
+
+Because serial port names vary across systems, the tool provides a command-line option for selecting the port.
+Baud rates: **57600** for sender nodes, **230400** for gateways.
+The same configuration tool works for both.
+
+**Important:**
+`tino2cal` was developed and tested with Python 3.7 but remains compatible with Python 2.7.
+
+Python tools for TiNo (v1) and TiNo2 (v2+) are **not** compatible.
+TiNo v1 firmware must be configured with the v1 tool; TiNo2 firmware with `tino2cal`.
+
+When `tino2cal` starts, it opens the serial port.
+On FTDI adapters with a DTR line, this causes the TiNo to reset.
+If the adapter has no DTR line, reset the TiNo manually by briefly grounding the DTR pin.
+The tool then waits for "CAL?" and sends `'y'` if needed to force calibration mode.
+
+Once the tool reports that calibration mode is active, you must enter the password.
+This password matches the *KEY* parameter in the source code. The same KEY is used to encrypt RF packets.
+EEPROM is encrypted to prevent unauthorized reconfiguration (and misuse) if a device is stolen.
+
+Entering the password:
+
+* Use the password stored in `tino2cal`: type `pwd<Enter>`
+* Or enter it manually (must match the compiled-in password): `pw,<password><Enter>`
+
+After the tool returns **"Pass OK"**, configuration can begin.
