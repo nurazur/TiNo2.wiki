@@ -102,3 +102,48 @@ TiNo boards are minimal:
 ![TiNo HP Anschlüsse Unterseite](https://github.com/nurazur/TiNo2/blob/master/Pics/V3C_bottom_labels.jpg)
 ### Software Architecture
 ![TiNo Sensor Software Architektur](https://github.com/nurazur/TiNo/blob/master/sw_flow.jpg)
+
+Hier ist die **knappe technische englische Übersetzung** – stichpunktartig, minimal formuliert:
+
+---
+
+### Hardware Architecture
+
+The TiNo boards are kept as simple as possible:
+
+* powered directly from a 3V battery
+* AVR microcontroller
+* RFM69HCW or RFM95 module (HopeRF)
+* PCB footprints for SHTC3 and SHT4x
+* connector options for any I2C sensor
+* battery holder
+* UPDI pin for flashing
+* FTDI adapter header (1×6)
+* several GPIOs (depending on board) for analog/digital events (e.g., button press)
+* status LED
+* optional SMA connector on some boards (external antenna)
+* each board designed for a specific enclosure, but usable elsewhere
+
+---
+
+## Arduino IDE Setup
+
+1. Install MegaCoreX
+2. Install TiNo2 libraries
+
+### Installing MegaCoreX via Boards Manager (standard method)
+
+* Start the Arduino IDE.
+* Open **File → Preferences**.
+* In **Additional Boards Manager URLs**, add:
+
+  ```
+  https://mcudude.github.io/MegaCoreX/package_MCUdude_MegaCoreX_index.json
+  ```
+* Separate multiple URLs with commas.
+* Open **Tools → Board → Boards Manager…**
+* Wait for platform list to update.
+* Search for **MegaCoreX** and select it.
+* Click **Install**.
+* After installation, close the **Boards Manager** window.
+
