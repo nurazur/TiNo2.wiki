@@ -298,11 +298,38 @@ The tool then waits for "CAL?" and sends `'y'` if needed to force calibration mo
 
 Once the tool reports that calibration mode is active, you must enter the password.
 This password matches the *KEY* parameter in the source code. The same KEY is used to encrypt RF packets.
-EEPROM is encrypted to prevent unauthorized reconfiguration (and misuse) if a device is stolen.
+The EEPROM is encrypted to prevent unauthorized reconfiguration (and misuse) if a device is stolen.
 
 Entering the password:
 
 * Use the password stored in `tino2cal`: type `pwd<Enter>`
 * Or enter it manually (must match the compiled-in password): `pw,<password><Enter>`
 
-After the tool returns **"Pass OK"**, configuration can begin.
+After the tool returns **"Pass OK"**, configuration can begin. The skript operates like a terminal program.
+The following table lists the possible command options:
+| Kommando | Beschreibung  |                                                                  
+|:-------|:--------------|
+|`exit` | terminate program
+|`help`  or `?` | print this help text
+|`c` | measure ADC and store in EEPROM.
+|`copy` or `cp` | copy file content to EEPROM. syntax: cp, <filename>
+|`cs`| verify checksum.
+|`fe` | receive 10 packets from external source, calculate mean and store in EEPROM
+|`g` or `get` | store eeprom content to file. Syntax: `g(et),<filename>`
+|`ls`| List all EEPROM configuration parameters.
+|`la`| List all definitions of receiver actions
+|`m` | measure the battery voltage (considers calibration data)
+|`quit` | exit tino2cal
+|`read`  or `r` | read from EEPROM. Syntax: `r(ead),<addr>`
+|`ri`| read 16 bit integer from EEPROM. Syntax: `ri(ead),<addr>`
+|`rf`| read float from EEPROM. Syntax: `ri(ead),<addr>`
+|`s` | request checksum update and store in EEPROM.
+|`t` | send a test RF packet
+|`to`| start sending radio OOK signal
+|`ts`| put radio into sleep mode
+|`vddcal` | calibrate VCC measurement. Syntax: `v(ddcal),<VCC at device in mV>`
+|`write` or `w` |  write value to to EEPROM.  Syntax: `w(rite),<addr>,<value>`
+|`wf` | write float value to EEPROM. Syntax: `wf,<addr>,<value>`
+|`wl` | write long int value to to EEPROM.  Syntax: `wl,<addr>,<value>`, value format can be hex
+|`wu` | write unsigned int value to EEPROM. Syntax: `wu,<addr>,<value>`
+|`x` | exit calibration mode, data are copied to eeeprom and continue with loop()
