@@ -98,6 +98,7 @@ TiNo boards are minimal:
 * optional SMA connector on some boards
 * each board designed for a specific enclosure, but usable elsewhere
 
+![TiNo HP Anschlüsse Oberseite](https://github.com/nurazur/TiNo2/blob/master/Pics/V3C_Top_labels.jpg)
+![TiNo HP Anschlüsse Unterseite](https://github.com/nurazur/TiNo2/blob/master/Pics/V3C_bottom_labels.jpg)
 ### Software Architecture
-
-(Flow diagram in original)
+![TiNo Sensor Software Architektur](https://github.com/nurazur/TiNo/blob/master/sw_flow.jpg)
