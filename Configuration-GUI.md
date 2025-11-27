@@ -46,7 +46,12 @@ for precise Battery Voltage measureements during operation, the supply voltage m
 
 ## Pin Change Interrupts (PCI)
 
-<img width="414" height="299" alt="image" src="https://github.com/user-attachments/assets/15c1278a-abaa-4198-99ef-1d9b90fa2ea6" />
+<img width="326" height="236" alt="image" src="https://github.com/user-attachments/assets/8617fb87-9234-4559-ba51-b471c461a9c9" />
+
+Pin Change Interrupts are external events that wake up the microprocessor and trigger a RF packet to be sent. 
+Clicking on one of the PCIx labels opens a dialog window. Here the Pin number itself, its port configuration and its trigger condition are defined. 
+
+
 
 
 
