@@ -51,6 +51,12 @@ for precise Battery Voltage measureements during operation, the supply voltage m
 Pin Change Interrupts are external events that wake up the microprocessor and trigger a RF packet to be sent. 
 Clicking on one of the PCIx labels opens a dialog window. Here the Pin number itself, its port configuration and its trigger condition are defined. 
 
+* Checkbox enable PCIx: 
+* GPIO Pin:             the GPIO Pin number (Arduino numbering)
+* Mode:                 the Mode. External events are inputs, optionally can be pulled up by the MCP (approximately 30 kOhms)
+* Trigger:              the trigger condition. 
+* GatewayID:            the target receiver to which the event packet will be sent.
+
 
 
 
