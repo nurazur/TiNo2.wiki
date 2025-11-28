@@ -21,10 +21,10 @@ In addition to editing individual parameters, the configuration can also be load
 
 <img width="252" height="89" alt="image" src="https://github.com/user-attachments/assets/67d0b337-dcd4-4f9f-8e13-60b1289d5c32" />
 
-* Load<-Eeprom: corresponds to command `ls`, get all configuration parameters from the node and list them on the right side of the window.
-* Save Eeprom:  corresponds to command `x`, save parameters to Eeprom and continue with normal operation 
-* Checksum:     corresponds to command `s`, calculate checksum
-* Copy->Eeprom: copy all configuration parameters from GUI to device. This overwrites all existing data on the device. 
+* `Load<-Eeprom`: corresponds to command `ls`, get all configuration parameters from the node and list them on the right side of the window.
+* `Save Eeprom`:  corresponds to command `x`, save parameters to Eeprom and continue with normal operation 
+* `Checksum`:     corresponds to command `s`, calculate checksum
+* `Copy->Eeprom`: copy all configuration parameters from GUI to device. This overwrites all existing data on the device. 
 
 ## Battery Voltage Calibration
 for precise Battery Voltage measureements during operation, the supply voltage must be known at the time of calibration. This voltage must be stored, in mV units, in the field `VCCatCAL`. Then, The reference ADC value must be measured and stored in the field `VCCADC_CAL`
@@ -98,8 +98,8 @@ Clicking on one of the PCIx labels opens a dialog window. Here the Pin number it
 * Checkbox enable PCIx: 
 * GPIO Pin:             the GPIO Pin number (Arduino numbering)
 * Mode:                 the Mode. External events are inputs, optionally can be pulled up by the MCP (approximately 30 kOhms)
-* Trigger:              the trigger condition. 
-* GatewayID:            the target receiver to which the event packet will be sent.
+* Trigger:              the trigger condition. This can be a FALLING edge from HIGH to LOW, a RISING edge from Low to HIGH or both, called CHANGE.
+* GatewayID:            the target receiver to which the event packet will be sent. This is useful for 
 
 
 
