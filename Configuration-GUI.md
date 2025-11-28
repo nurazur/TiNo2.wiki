@@ -38,24 +38,24 @@ for precise Battery Voltage measureements during operation, the supply voltage m
 
 <img width="189" height="43" alt="image" src="https://github.com/user-attachments/assets/4ddd5164-b1f3-4941-a5fe-3b45de047e2b" />
 
-under certain circumstances it may be useful to send raw commands directly the device. The command set is relatively small. Some commands work with arguments, where `<addr>` is the raw address of the item in the Configuration (RAM or EEPROM) and `<value>` is the value of that RAM or EEPROM cell.
+under certain circumstances it may be useful to send raw commands directly to the device. The command set is relatively small. Some commands work with arguments, where `<addr>` is the raw address of the item in the Configuration (RAM or EEPROM) and `<value>` is the value of that RAM or EEPROM cell. Arguments follow comma separated the command, no white space is accepted. 
 | Command | Remark  |                                                                  
 |:-------|:--------------|
 |`c` | measure ADC and store in VCCADC_CAL parameter on device
-|`cs`| verify checksum.
-|`a`| List all EEPROM configuration parameters. Output is diverted to the right GUI panel
-|`m` | measure the battery voltage (considers calibration data)
-|`read`  or `r` | read from EEPROM. Syntax: `r(ead),<addr>`
-|`ri`| read 16 bit integer from EEPROM. Syntax: `ri(ead),<addr>`
-|`rf`| read float from EEPROM. Syntax: `ri(ead),<addr>`
-|`s` | request checksum update and store in CHECKSUM parameter.
-|`t` | send a test RF packet
-|`to`| start sending radio OOK signal
-|`ts`| put radio into sleep mode
-|`write` or `w` |  write value to to device.  Syntax: `w(rite),<addr>,<value>`
-|`wf` | write float value to device. Syntax: `wf,<addr>,<value>`
-|`wi` | write 16-bit int value to to device.  Syntax: `wl,<addr>,<value>`, value format can be hex
-|`x` | exit calibration mode, data are copied into Eeprom and continue with loop()
+|`cs`| verify **c**heck**s**um.
+|`a`| List **a**ll configuration parameters. Output is diverted to the right GUI panel
+|`m` | **m**easure the battery voltage (considers calibration data)
+|`r` | **r**ead from device. Syntax: `r,<addr>`
+|`ri`| **r**ead 16 bit **i**nteger from device. Syntax: `ri,<addr>`
+|`rf`| **r**ead **f**loat from device. Syntax: `rf,<addr>`
+|`s` | request checksum update and **s**tore in CHECKSUM parameter.
+|`t` | send a **t**est RF packet
+|`to`| start sending radio **O**OK signal
+|`ts`| put radio into **s**leep mode
+|`w` |  **w**rite value to to device.  Syntax: `w,<addr>,<value>`
+|`wf` | **w**rite **f**loat value to device. Syntax: `wf,<addr>,<value>`
+|`wi` | **w**rite 16-bit **i**nteger value to to device.  Syntax: `wi,<addr>,<value>`, value format can be hex
+|`x` | e**x**it calibration mode, data are copied into Eeprom and continue with loop()
 
 
 ## Load and Save Files
