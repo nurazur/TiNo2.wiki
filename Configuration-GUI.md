@@ -21,7 +21,7 @@ In addition to editing individual parameters, the configuration can also be load
 
 <img width="252" height="89" alt="image" src="https://github.com/user-attachments/assets/67d0b337-dcd4-4f9f-8e13-60b1289d5c32" />
 
-* `Load<-Eeprom`: corresponds to command `ls`, get all configuration parameters from the node and list them on the right side of the window.
+* `Load<-Eeprom`: corresponds to command `a`, get all configuration parameters from the node and list them on the right side of the window.
 * `Save Eeprom`:  corresponds to command `x`, save parameters to Eeprom and continue with normal operation 
 * `Checksum`:     corresponds to command `s`, calculate checksum
 * `Copy->Eeprom`: copy all configuration parameters from GUI to device. This overwrites all existing data on the device. 
@@ -86,8 +86,6 @@ Click on the Label `SENSORCONFIG` opens a new Window as shown below. Since TiNo2
 |BRIGHTNESS| refers to a LDR (Light Dependent Resistor)
 |RESERVED| ignored. Keep unchecked
 
-## Help 
-
 ## Pin Change Interrupts (PCI)
 
 <img width="326" height="236" alt="image" src="https://github.com/user-attachments/assets/8617fb87-9234-4559-ba51-b471c461a9c9" />
@@ -99,7 +97,15 @@ Clicking on one of the PCIx labels opens a dialog window. Here the Pin number it
 * GPIO Pin:             the GPIO Pin number (Arduino numbering)
 * Mode:                 the Mode. External events are inputs, optionally can be pulled up by the MCP (approximately 30 kOhms)
 * Trigger:              the trigger condition. This can be a FALLING edge from HIGH to LOW, a RISING edge from Low to HIGH or both, called CHANGE.
-* GatewayID:            the target receiver to which the event packet will be sent. This is useful for 
+* GatewayID:            the target receiver to which the event packet will be sent. This is useful for remote controls using TiNo2.
+
+
+## Help
+right mouse click on a Label opens a box with help text. Currently only German.
+
+<img width="397" height="152" alt="image" src="https://github.com/user-attachments/assets/4804db5c-a46a-4ac5-ac99-e7035bd390d9" />
+
+
 
 
 
