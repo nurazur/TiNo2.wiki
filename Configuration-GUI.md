@@ -62,9 +62,29 @@ under certain circumstances it may be useful to send raw commands directly to th
 
 <img width="218" height="47" alt="image" src="https://github.com/user-attachments/assets/a52ad191-dda1-4fb8-baa2-5be59a0aa9b9" />
 
+Configuration files are plain text files with very simple syntax `PARAMETER = <value>` as shown in the picture below.
+
+<img width="197" height="154" alt="image" src="https://github.com/user-attachments/assets/065b5ab7-1bee-44fa-95f2-c00a9051cf54" />
+
+When opening a file, its content is not automatically transferred to the device. To transfer these data, the button `Copy->EEPROM` must be clicked.
+
+
 ## Sensorconfig
+Click on the Label `SENSORCONFIG` opens a new Window as shown below. Since TiNo2 detects I2C Sensors automatically, the first 8 placeholders are ignored by the device. Keep them unchecked. Check those sensors that are physucally attached to the TiNo device to activate them.
 
 <img width="238" height="364" alt="image" src="https://github.com/user-attachments/assets/55c71ab8-89a0-46aa-8614-f12048e4949f" />
+
+| Sensor | Remark |
+|:-------|:--------------|
+|I2C_x | ignored. Keep unchecked
+|DS18B20 | popular, ubiquitous Temperature Sensor. Its use is dicouraged, use a PT100 instead 
+|MAX6675| popular yet obsolete K-type Thermocouple IC
+|MAX31855| Thermocouple IC, successor of MAX6675
+|MAX31856| versatile Thermocouple IC. Requires supply voltages at or above 3.0V
+|MAX31865| PT100/PT1000 IC
+|ADS1120| versatile ADC, currently implemented as a PT100
+|BRIGHTNESS| refers to a LDR (Light Dependent Resistor)
+|RESERVED| ignored. Keep unchecked
 
 ## Help 
 
