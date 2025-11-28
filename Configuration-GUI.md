@@ -3,6 +3,10 @@ The GUI makes configuring and setting up a TiNo2 significantly easier, more unde
 
 <img width="1024" height="723" alt="image" src="https://github.com/user-attachments/assets/49c2c189-f10d-48b7-a131-7d3d1d3f2b44" />
 
+On the left side of the panel is a terminal-like window that shows the outputs from the TiNo2. On the right side is the list of all configuration parameters. Most paramters can be edited, a few are read-only. When a TiNo2 is connected in configuration mode, the configuration is automatically loaded from EEprom, decrypted and output to the GUI.
+
+In addition to editing individual parameters, the configuration can also be loaded from a file or transferred from the GUI to a file.
+
 ## Connecting
 
 <img width="332" height="86" alt="image" src="https://github.com/user-attachments/assets/6dda2f15-75e7-47ec-8942-7d09dcc200c2" />
@@ -20,7 +24,7 @@ The GUI makes configuring and setting up a TiNo2 significantly easier, more unde
 * Load<-Eeprom: corresponds to command `ls`, get all configuration parameters from the node and list them on the right side of the window.
 * Save Eeprom:  corresponds to command `x`, save parameters to Eeprom and continue with normal operation 
 * Checksum:     corresponds to command `s`, calculate checksum
-* Copy->Eeprom: copy all configuration parameters from GUI to device. 
+* Copy->Eeprom: copy all configuration parameters from GUI to device. This overwrites all existing data on the device. 
 
 ## Battery Voltage Calibration
 for precise Battery Voltage measureements during operation, the supply voltage must be known at the time of calibration. This voltage must be stored, in mV units, in the field `VCCatCAL`. Then, The reference ADC value must be measured and stored in the field `VCCADC_CAL`
