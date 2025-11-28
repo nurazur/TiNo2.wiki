@@ -38,26 +38,24 @@ for precise Battery Voltage measureements during operation, the supply voltage m
 
 <img width="189" height="43" alt="image" src="https://github.com/user-attachments/assets/4ddd5164-b1f3-4941-a5fe-3b45de047e2b" />
 
-under certain circumstances it may be useful to send raw commands directly the device. The command set is relatively small:
+under certain circumstances it may be useful to send raw commands directly the device. The command set is relatively small. Some commands work with arguments, where `<addr>` is the raw address of the item in the Configuration (RAM or EEPROM) and `<value>` is the value of that RAM or EEPROM cell.
 | Command | Remark  |                                                                  
 |:-------|:--------------|
-|`c` | measure ADC and store in EEPROM.
+|`c` | measure ADC and store in VCCADC_CAL parameter on device
 |`cs`| verify checksum.
-|`a`| List all EEPROM configuration parameters.
+|`a`| List all EEPROM configuration parameters. Output is diverted to the right GUI panel
 |`m` | measure the battery voltage (considers calibration data)
 |`read`  or `r` | read from EEPROM. Syntax: `r(ead),<addr>`
 |`ri`| read 16 bit integer from EEPROM. Syntax: `ri(ead),<addr>`
 |`rf`| read float from EEPROM. Syntax: `ri(ead),<addr>`
-|`s` | request checksum update and store in EEPROM.
+|`s` | request checksum update and store in CHECKSUM parameter.
 |`t` | send a test RF packet
 |`to`| start sending radio OOK signal
 |`ts`| put radio into sleep mode
-|`vddcal` | calibrate VCC measurement. Syntax: `v(ddcal),<VCC at device in mV>`
-|`write` or `w` |  write value to to EEPROM.  Syntax: `w(rite),<addr>,<value>`
-|`wf` | write float value to EEPROM. Syntax: `wf,<addr>,<value>`
-|`wl` | write long int value to to EEPROM.  Syntax: `wl,<addr>,<value>`, value format can be hex
-|`wu` | write unsigned int value to EEPROM. Syntax: `wu,<addr>,<value>`
-|`x` | exit calibration mode, data are copied to eeeprom and continue with loop()
+|`write` or `w` |  write value to to device.  Syntax: `w(rite),<addr>,<value>`
+|`wf` | write float value to device. Syntax: `wf,<addr>,<value>`
+|`wi` | write 16-bit int value to to device.  Syntax: `wl,<addr>,<value>`, value format can be hex
+|`x` | exit calibration mode, data are copied into Eeprom and continue with loop()
 
 
 ## Load and Save Files
