@@ -47,7 +47,7 @@ Die Angaben im Datenblatt kann ich nicht nachvollziehen. Im Datenblatt ist ein H
 im TiNo2 sind diese Werte sogar noch etwas höher, wohl weil der Sketch viele verschiedene Operationen ausführt, Peripherie anspricht und nicht einfach nur in einer Endlosschleife dreht.
     
 # Arduino IDE support
-Atmega4808, Atmega3208 und Atmega1608 werden mit dem MegaCoreX unterstützt. Daneben gibt es noch einen Core für einen "Arduino Nano Every", welcher im Prinzip auch funktionieren könnte. 
+Atmega4808, Atmega3208 und Atmega1608 werden mit dem [MegaCoreX ](https://github.com/MCUdude/MegaCoreX)unterstützt. Daneben gibt es noch einen Core für einen "Arduino Nano Every", welcher im Prinzip auch funktionieren könnte. 
 Im Prinzip funktionieren einfache Sketches des Atmega328P unverändert auch auf dem Atmega3208. Da die Peripherie der Atmega 0-Serie aber komplett neu ist, wird es bei Timern/PWM, Ruhemodi, Interrupts oder ADC komplizierter, und man muss sich mit dem Datenblatt beschäftigen, soweit man die Möglichkeiten des Chips verstehen will. Hier möchte ich ausdrücklich Stefan Wagner für die Beispiel Sketches danken. Er hat mit dem "Wagiminator" das erste Makerboard zur Verfügung gestellt, und einige grundlegende Code Schnipsel mit dazu die sehr wertvoll für mich sind.
 
 # Schlafmodi
