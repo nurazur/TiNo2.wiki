@@ -63,8 +63,7 @@ Clock [MHz] | Measured @3.3V [mA] | Datasheet
 
 <p>In the TiNo2, currents are slightly higher due to active peripherals and code.</p>
 <h1>Arduino IDE Support</h1>
-ATmega4808, 3208, and 1608 are supported by 
-[MegacoreX](https://github.com/MCUdude/MegaCoreX).
+ATmega4808, 3208, and 1608 are supported by <a href="https://github.com/MCUdude/MegaCoreX">MegacoreX</a>. 
 
 <br>
 There is also a core for “Arduino Nano Every,” which should work.<br>
