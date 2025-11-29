@@ -70,7 +70,7 @@ There is also a core for “Arduino Nano Every,” which should work.<br>
 Simple ATmega328P sketches typically run unchanged, but timers, sleep modes, interrupts, and ADC differ significantly.<br>
 Thanks to Stefan Wagner (“Wagiminator”) for board designs and example code.
 <h1>Sleep Modes</h1>
-<p>MegaCoreX provides sleep mode support.<br>
+<p><a href="https://github.com/MCUdude/MegaCoreX">MegacoreX</a> provides sleep mode support.<br>
 The timer can run on the internal 32 kHz oscillator or an external 32.768 kHz crystal.<br>
 In both modes I measure slightly below 2 µA sleep current on a TiNo2. This includes approximately 1µA sleep current of the RF module.</p>
 <h1>RTC – Real Time Clock</h1>
@@ -100,10 +100,13 @@ Edges can be configured only for Px2 and Px6 (“fully asynchronous pins”).<br
 Other pins must use BOTHEDGES (Arduino: CHANGE), otherwise the interrupt may not work.<br>
 See datasheet 16.3.3.1 and footnote 2 in section 4.1.<br>
 On the TiNo, fully asynchronous pins are only pins 10, 14, 18, 22.</p>
+
 <h1>I2C, SPI and Sensor Libraries</h1>
-<p>TiNo’s I2C libraries work unchanged on TiNo2.<br>
+TiNo’s I2C libraries work unchanged on TiNo2.<br>
 Unlike TiNo, TiNo2 will not include software I2C emulation.<br>
-All libraries use “Wire,” which maps to the MegaCoreX TWI interface.</p>
+All libraries use “Wire,” which maps to the MegaCoreX TWI interface.<br>
+From version 2.7 onwards, supported I2C sensors are automatically detected at startup.
+
 <h1>Choosing a New Humidity Sensor</h1>
 <p>SHT21, HTU21D, and SHT31 are aging.<br>
 Sensirion’s SHTC3 is a low-cost, low-power replacement with similar specs to SHT21.<br>
@@ -138,32 +141,31 @@ Programmer/debugger (~100 EUR). Worth it if using Microchip Studio and debugging
 </ol>
 <h1>Arduino IDE Settings</h1>
 <p>Install MegaCoreX.</p>
-<p><strong>Board Manager → MegaCoreX</strong></p>
+<strong>Board Manager → MegaCoreX</strong>
 <ul>
 <li>
-<p>Board: ATmega4808</p>
+Board: ATmega4808
 </li>
 <li>
-<p>Clock: internal 1 MHz or internal 4 MHz</p>
+Clock: internal 1 MHz or internal 4 MHz
 </li>
 <li>
-<p>BOD: disabled (only for bootloader programming)</p>
+BOD: disabled (only for bootloader programming)
 </li>
 <li>
-<p>EEPROM: retained (only for bootloader programming)</p>
+EEPROM: retained (only for bootloader programming)
 </li>
 <li>
-<p>Pinout: 32-pin standard</p>
+Pinout: 32-pin standard
 </li>
 <li>
-<p>Reset pin: Reset (only for bootloader programming)</p>
+Reset pin: Reset (only for bootloader programming)
 </li>
 <li>
-<p>Bootloader: Optiboot (UART0 default pins)</p>
+Bootloader: Optiboot (UART0 default pins)
 </li>
 </ul>
-<p>Fuses are written when the bootloader is programmed.</p>
+Fuses are written when the bootloader is programmed.
 <hr>
-<p>Wenn du möchtest, kann ich dir den Text auch <strong>kürzer</strong>, <strong>noch technischer</strong>, oder <strong>für ein Datenblatt/README optimiert</strong> formulieren.</p></body></html><!--EndFragment-->
 </body>
 </html>
