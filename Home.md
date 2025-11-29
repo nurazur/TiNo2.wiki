@@ -1,1 +1,1 @@
-Welcome to the TiNo2 wiki!
+# Welcome to the TiNo2 wiki!
