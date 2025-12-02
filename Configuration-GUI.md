@@ -99,6 +99,12 @@ Clicking on one of the PCIx labels opens a dialog window. Here the Pin number it
 * Trigger:              the trigger condition. This can be a FALLING edge from HIGH to LOW, a RISING edge from Low to HIGH or both, called CHANGE.
 * GatewayID:            the target receiver to which the event packet will be sent. This is useful for remote controls using TiNo2.
 
+## Flash Firmware
+This button allows to flash TiNo2 with a binary file. From the client side of view, this should only be required for critical updates. From the developper/maker point of view, it allows to easily flash multiple devices with a pre-compiled firmware.
+
+prerequisites:
+- The device to be flashed must have a bootloader. 
+- if avrdude is installed on the system, its version must be greater or equal to 7.3
 
 ## Help
 right mouse click on a Label opens a box with help text. Currently only German.
