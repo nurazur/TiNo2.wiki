@@ -101,6 +101,7 @@ Clicking on one of the PCIx labels opens a dialog window. Here the Pin number it
 
 ## Flash Firmware
 This button opens a simple Dialog window and allows to flash TiNo2 with a binary file. From the client side of view, this should only be required for critical updates. From the developper/maker point of view, it allows to easily flash multiple devices with a pre-compiled firmware.
+
 prerequisites:
 - The device to be flashed must have a bootloader. 
 - if avrdude is installed on the system, its version must be greater or equal to 7.3. If it is not installed system-wide, it must be in the same directory as the GUI.
@@ -108,12 +109,10 @@ prerequisites:
 
 <img width="747" height="174" alt="image" src="https://github.com/user-attachments/assets/04d3fe27-2533-4772-9091-4030f92c7a46" />
 
-* Processor: Select the processor of the TiNo2 Board. Standard TiNo2's have a ATmega4808 populated. There exist also versions with AVR64DD32 and AVR64DD28 MCU's.
-* Datei:     Select the binary file. It must be in Intel-Hex Format and usually has the extension `.hex`
-* Start:     To start the flash procedure, click this button.
-* Exit:      Exit the flash procedure.
-
-
+* **Processor**: Select the processor of the TiNo2 Board. Standard TiNo2's have a ATmega4808 populated. There exist also versions with AVR64DD32 and AVR64DD28 MCU's.
+* **Datei**:     Select the binary file. It must be in Intel-Hex Format and usually has the extension `.hex`
+* **Start**:     To start the flash procedure, click this button.
+* **Exit**:      Exit the flash procedure.
 
 ## Help
 right mouse click on a Label opens a box with help text. Currently only German.
